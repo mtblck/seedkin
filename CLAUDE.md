@@ -38,9 +38,10 @@ session. Marking it ready also triggers `.github/workflows/claude-review.yml`.
   guards it). Playground seeds live in the URL hash, never the query, so they don't reach the
   server, and `site/analytics.js` strips the hash before Vercel Analytics sends a page
   view. The one exception is the image URL API (`/api/2.x/<style>/svg`, ADR 0017), whose seed is
-  in the query by design. `site/track.js` beacons page views, `copied` and `downloaded` to Boards' counter
-  (`/_mb/events`, rewritten in `vercel.json`) with only the event name and referrer
-  hostname. Site JS isn't type-checked: keep logic worth testing in pure modules like
+  in the query by design. Counts go through the `peepless` package (a devDependency, pinned exactly
+  during its RC): `scripts/site.mjs` copies its `peepless.js` to the site, `partials/head.html` loads it
+  (project `botling`, routes as patterns) for page views and engaged visits, and `site/track.js` passes
+  `copied` and `downloaded` to it. All go to `/_mb/events`, rewritten in `vercel.json` to the dashboard's counter. Site JS isn't type-checked: keep logic worth testing in pure modules like
   `site/snippet.js` (tested in `test/site.test.ts`).
 
 The full reasoning behind these, and every other decision worth keeping, is in

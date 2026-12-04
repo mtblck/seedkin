@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { describe, expect, it, vi } from 'vitest';
 import { pickAcross } from '../site/pick.js';
 import { options, type PlaygroundState, portraitOptions, portraitSnippet, snippet } from '../site/snippet.js';
-import { arrival, body, HOST, track } from '../site/track.js';
+import { track } from '../site/track.js';
 import { botling, HOLIDAY_PALETTES } from '../src/styles/botling/index.js';
 import { portrait } from '../src/styles/snoot/portrait/index.js';
 
@@ -126,43 +126,13 @@ describe('hosting:check', () => {
 });
 
 describe('playground analytics', () => {
-  it('counts an arrival from another site as a visit, with only its hostname', () => {
-    expect(arrival('https://www.google.com/search?q=robot+avatars', HOST)).toEqual({
-      visit: true,
-      ref: 'www.google.com',
-    });
-    expect(arrival('', HOST)).toEqual({ visit: true, ref: '' });
-    expect(arrival('not a url', HOST)).toEqual({ visit: true, ref: '' });
-    expect(arrival(`https://${HOST}/#seed=matt`, HOST)).toEqual({});
-  });
-
-  it('sends the project and event name, and never a seed', () => {
-    expect(JSON.parse(body('copied'))).toEqual({ project: 'botling', event: 'copied' });
-    const view = body('pageview', arrival('https://news.ycombinator.com/item?id=1#seed=x', HOST));
-    expect(JSON.parse(view)).toEqual({
-      visit: true,
-      ref: 'news.ycombinator.com',
-      project: 'botling',
-      event: 'pageview',
-    });
-    expect(view).not.toContain('seed');
-    // Extra fields can't relabel the beacon.
-    expect(JSON.parse(body('copied', { project: 'other', event: 'x' }))).toMatchObject({
-      project: 'botling',
-      event: 'copied',
-    });
-  });
-
-  it('sends beacons only from botling.me', () => {
-    const sendBeacon = vi.fn(() => true);
-    vi.stubGlobal('navigator', { sendBeacon });
+  it('hands actions to peepless, and does nothing when it did not load', () => {
+    const send = vi.fn();
     try {
-      vi.stubGlobal('location', { hostname: 'localhost' });
-      track('copied');
-      expect(sendBeacon).not.toHaveBeenCalled();
-      vi.stubGlobal('location', { hostname: HOST });
+      expect(() => track('copied')).not.toThrow();
+      vi.stubGlobal('peepless', { track: send });
       track('downloaded');
-      expect(sendBeacon).toHaveBeenCalledWith('/_mb/events', '{"project":"botling","event":"downloaded"}');
+      expect(send).toHaveBeenCalledWith('downloaded');
     } finally {
       vi.unstubAllGlobals();
     }
