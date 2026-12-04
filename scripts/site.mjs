@@ -170,6 +170,8 @@ for (const f of fs.readdirSync(site).filter((f) => /\.(js|css)$/.test(f))) {
   fs.copyFileSync(path.join(site, f), path.join(out, f));
 }
 fs.copyFileSync(createRequire(import.meta.url).resolve('tipjar/style.css'), path.join(out, 'tipjar.css'));
+// peepless's drop-in counter, from the npm package (a devDependency), so it updates with npm, not by hand.
+fs.copyFileSync(createRequire(import.meta.url).resolve('peepless/peepless.js'), path.join(out, 'peepless.js'));
 buildSync({
   entryPoints: [path.join(ROOT, 'lab/preview.ts')],
   outfile: path.join(out, 'preview.js'),

@@ -1,5 +1,5 @@
-// What every page shares: the theme toggle, the phone menu, code blocks, search and the page-view count.
-import { arrival, track } from '/track.js';
+// What every page shares: the theme toggle, the phone menu, code blocks and search. Page views are
+// counted by peepless.js, loaded by each page's head.
 import '/code.js';
 import '/search.js';
 
@@ -52,5 +52,3 @@ if (tip && foot && 'IntersectionObserver' in window) {
     if (entry.isIntersecting && list?.matches(':popover-open')) list.hidePopover();
   }).observe(foot);
 }
-
-track('pageview', arrival(document.referrer, location.hostname));
