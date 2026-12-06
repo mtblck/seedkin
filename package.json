@@ -1,7 +1,7 @@
 {
   "name": "seedkin",
   "version": "2.7.2",
-  "description": "Seedkin: a family of seeded pixel avatars (robots first) drawn as SVG. Zero dependencies.",
+  "description": "Seeded pixel avatars, drawn as SVG: robots, animals, people, monsters and elemental spirits. Zero dependencies.",
   "keywords": [
     "avatar",
     "robot",

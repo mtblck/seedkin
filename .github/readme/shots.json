@@ -1,0 +1,23 @@
+{
+  "$about": "README loops for Seedkin, made with the front-door media skill (capture.mjs). Run `npm run site` and `npm run serve` first.",
+  "url": "http://localhost:4173",
+  "viewport": { "width": 1280, "height": 800 },
+  "scale": 2,
+  "theme": "light",
+  "width": 1200,
+  "shots": [
+    {
+      "name": "home",
+      "alt": "On seedkin.dev, typing the seed ada redraws a robot, an animal, a person, a monster and a sprite letter by letter; Sticker changes their look and Random picks a new seed",
+      "start": "/",
+      "crop": { "x": 64, "y": 96, "width": 1152, "height": 530 },
+      "steps": [
+        { "fill": "#seed", "value": "" , "wait": 300 },
+        { "type": "#seed", "text": "ada", "delay": 260, "wait": 900 },
+        { "click": "#sticker", "wait": 1200 },
+        { "click": "#random", "wait": 1200 }
+      ],
+      "hold": 1200
+    }
+  ]
+}

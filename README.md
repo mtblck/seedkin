@@ -2,6 +2,8 @@
 
 Seeded pixel avatars, drawn as SVG. Plant a seed (a user id, any string) and the same avatar sprouts every time, on any machine, with nothing stored.
 
+[![npm version](https://img.shields.io/npm/v/seedkin)](https://www.npmjs.com/package/seedkin) [![CI status](https://github.com/mtblck/seedkin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mtblck/seedkin/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/npm/l/seedkin)](LICENSE)
+
 ![Avatars from each Seedkin style: a robot, an animal, a person, a monster and a sprite, twice over](docs/banners/seedkin.svg)
 
 **[Try it at seedkin.dev](https://seedkin.dev)** · [Docs](https://seedkin.dev/docs/) · [npm](https://www.npmjs.com/package/seedkin) · [Changelog](CHANGELOG.md)
@@ -11,6 +13,8 @@ Seeded pixel avatars, drawn as SVG. Plant a seed (a user id, any string) and the
 - **Reads at any size.** Below 40px each style draws a simpler 9x9 version of the same avatar, so a 24px avatar still has a face.
 - **Small and self-contained.** Zero dependencies, returns an SVG string, works in the browser, Node and edge runtimes. ESM and TypeScript types included.
 - **MIT licensed**, art included.
+
+<img src=".github/readme/home.gif" alt="On seedkin.dev, typing the seed ada redraws a robot, an animal, a person, a monster and a sprite letter by letter; Sticker changes their look and Random picks a new seed" width="800">
 
 ## Install
 
@@ -40,7 +44,7 @@ const src = botlingDataUri(user.id, { size: 48 });
 <img src={botlingDataUri(user.id, { size: 40, title: null })} alt="" width={40} height={40} />
 ```
 
-Every style works the same way: swap `botling` for `snoot`, `noggin`, `beastie` or `sprite`. Seed with an opaque, stable id such as a database id or UUID, not an email address: anyone can render the avatar for a guessed email and compare. [Choosing a seed](https://seedkin.dev/docs/#choosing-a-seed) has more, and there are guides for [React](https://seedkin.dev/docs/react/), [Vue](https://seedkin.dev/docs/vue/), [Svelte](https://seedkin.dev/docs/svelte/), [plain HTML](https://seedkin.dev/docs/html/), [the server](https://seedkin.dev/docs/server/) and [falling back from a profile photo](https://seedkin.dev/docs/fallback/). With nothing installed, an avatar is also an image URL: `https://seedkin.dev/api/2.x/botling/svg?seed=jolly-sprocket-65` ([Image URLs](https://seedkin.dev/docs/api/), a preview).
+Every style works the same way: swap `botling` for `snoot`, `noggin`, `beastie` or `sprite`. Seed with an opaque, stable id such as a database id or UUID, not an email address: anyone can render the avatar for a guessed email and compare. [Choosing a seed](https://seedkin.dev/docs/#choosing-a-seed) has more, and there are guides for [React](https://seedkin.dev/docs/react/), [Vue](https://seedkin.dev/docs/vue/), [Svelte](https://seedkin.dev/docs/svelte/), [plain HTML](https://seedkin.dev/docs/html/), [the server](https://seedkin.dev/docs/server/) and [falling back from a profile photo](https://seedkin.dev/docs/fallback/).
 
 ## Styles
 
@@ -74,9 +78,15 @@ Monsters: blobs, ghosts and boxy, tall or wide bodies with one to three eyes, fa
 
 Little elemental spirits of fire, water, earth, wind and space: flames, drops, gems, clouds, planets and more, each with a face. `import { sprite } from 'seedkin/sprite'` · [Docs](https://seedkin.dev/docs/sprite/) · [Playground](https://seedkin.dev/styles/sprite/)
 
-Each style salts the seed, so one user's robot, animal and monster don't share colours or features.
+Each style salts the seed, so one user's robot, animal and monster don't share colors or features.
+
+Below 40px, every style switches to a simpler 9x9 drawing of the same avatar, so it keeps a face at 24px:
+
+![A robot and an animal avatar each drawn at 96, 48, 32 and 24 pixels; at 32 and 24 they switch to a simpler 9x9 version that keeps the face](docs/banners/sizes.svg)
 
 ### Portraits (Preview)
+
+![Two Snoot animal portraits sitting side by side in one evening street scene](docs/banners/portraits.svg)
 
 Every style can also draw a seed as a 64x64 game-style portrait, from its own entry point (`seedkin/<style>/portrait`, so apps that only draw avatars never load it): the same robot, animal, person, monster or Sprite as its avatar, drawn fuller (arms, clothes, a whole sitting animal) in a seeded scene. `duet()` puts two seeds face to face in one 128x64 scene.
 
@@ -114,9 +124,15 @@ The picture is the API. Within a major version, a seed with the same options alw
 
 > **Coming from the `botling` package?** Import from `'seedkin/botling'` instead of `'botling'`. Every seed draws the same robot as `botling` 1.2.0.
 
+## Limits
+
+- **SVG only.** The package returns SVG and the image URLs serve SVG. Some email clients, Gmail among them, don't show SVG; convert to PNG on your server ([how](https://seedkin.dev/docs/server/)).
+- **ESM only.** No CommonJS build. It runs in browsers, Node 22 and up, and edge runtimes.
+- **A picture, not an id.** Two different seeds can draw the same avatar, so don't use the avatar alone to tell users apart.
+
 ## Contributing
 
-Issues and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers setup, the commands and the one rule (a seed must keep drawing the same avatar), and every decision worth keeping is recorded in [docs/adr/](docs/adr/).
+Issues and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers setup, the commands and the one rule (a seed must keep drawing the same avatar), and every decision worth keeping is recorded in [docs/adr/](docs/adr/). To report a vulnerability, follow [SECURITY.md](SECURITY.md) rather than opening an issue.
 
 ## Support
 
