@@ -17,7 +17,7 @@ npm run build       # the package, into dist/
 npm run preview     # preview.html: Botling in every shape at 24, 32, 48 and 96px
 npm run site        # the playground, into dist-site/
 npm run serve       # serves it on localhost:4173 with the production headers
-npm run banners     # redraws the README banners in docs/banners/
+npm run banners     # redraws the README banners and pictures in docs/banners/
 ```
 
 ## The one rule: the picture is the API
@@ -49,11 +49,16 @@ For any art change, look at 24px first: most avatars are shown small.
 | `src/styles/<name>/grid/` | Traits to a 15x15 grid of roles (head, face, extras) |
 | `src/styles/botling/grid/small/` | Botling's simpler 9x9 robot drawn below 40px; each other style draws its 9x9 version in its own `grid/` |
 | `src/styles/<name>/parts.ts`, `palettes.ts` | The parts and palette lists seeds pick from |
+| `src/styles/<name>/holidays.ts` | The style's `HOLIDAY_PALETTES` (ADR 0015) |
+| `src/core/portrait/`, `src/styles/<name>/portrait/` | Portraits (Preview): the shared scenes and each style's 64x64 drawing (ADR 0018) |
+| `api/`, `server/` | The image URL API at `/api/2.x/<style>/svg`: the edge function and its pure rules (ADR 0017) |
 | `lab/` | Prototypes of new styles; nothing here is published |
 | `site/` | seedkin.dev, the playgrounds and docs; `scripts/site.mjs` builds it |
 | `scripts/` | Build, preview, banner and release scripts |
 | `test/` | Vitest suites, including the snapshot and corpus tests |
 | `docs/` | Overview, README banners and decision records (`docs/adr/`) |
+| `brand/` | Logo, icons and guidelines; reserved, not MIT (ADR 0019) |
+| `.github/readme/` | The README's recording of the site and the shot list it was made from |
 
 ## Pull requests
 
