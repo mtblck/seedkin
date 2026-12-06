@@ -20,6 +20,9 @@ dependencies, makes no requests and stores nothing. The things worth reporting a
 - **Resource use.** A seed or option that makes `botling()` (or any style's function)
   hang, throw something other than a `RangeError` for a bad option, or produce
   output far larger than usual.
+- **The image URL API.** `seedkin.dev/api/2.x/<style>/svg` (ADR 0017) draws with
+  the package's own code. A query that gets markup into the SVG, gets past its
+  limits, or makes it serve anything but an avatar or a 400 is in scope.
 - **The playground's content security policy.** `vercel.json` sets a strict
   policy for the site. A bypass, or a page that works only because the policy is
   looser than it says, is in scope.

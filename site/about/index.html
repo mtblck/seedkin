@@ -50,12 +50,12 @@
         </li>
         <li class="card">
           <h3>Still a face at 24px</h3>
-          <p>Most generated avatars turn to mush in a comment thread. Below 40px, Botling switches to a simpler 9x9 drawing of the same robot, from the same traits, so it keeps its eyes and mouth.</p>
+          <p>Most generated avatars turn to mush in a comment thread. Below 40px, every style switches to a simpler 9x9 drawing of the same avatar, from the same traits, so it keeps its eyes and mouth.</p>
           <p class="sizes-row" aria-hidden="true"><span data-avatar="botling" data-seed="jolly-sprocket-65" data-size="48"></span><span data-avatar="botling" data-seed="jolly-sprocket-65" data-size="32"></span><span data-avatar="botling" data-seed="jolly-sprocket-65" data-size="24"></span></p>
         </li>
         <li class="card">
           <h3>Private by design</h3>
-          <p>There's no API to call, no request and no storage. The avatar is computed where you call the function, so your users' ids never leave your servers. This site keeps the seed you type in the URL hash, which browsers never send.</p>
+          <p>The package makes no requests and stores nothing. The avatar is computed where you call the function, so your users' ids never leave your servers. (The image URLs, a preview for anyone who can't install it, are the one way to send a seed here, and only when you choose to.) This site keeps the seed you type in the URL hash, which browsers never send.</p>
         </li>
         <li class="card">
           <h3>Nothing to install but itself</h3>
@@ -66,7 +66,7 @@
 
     <section class="compare wrap" aria-labelledby="compare-h">
       <h2 id="compare-h">How it compares</h2>
-      <p class="sub">Every library here is good at something, and Seedkin is narrow on purpose: pixel characters, readable small, no network. If you want dozens of styles, an HTTP API or libraries in other languages, DiceBear is the one to pick.</p>
+      <p class="sub">Every library here is good at something, and Seedkin is narrow on purpose: pixel characters, readable small, no network. If you want dozens of styles, a stable HTTP API or libraries in other languages, DiceBear is the one to pick.</p>
       <div class="table-box">
         <table>
           <caption class="sr-only">Seedkin compared with four other avatar libraries</caption>
@@ -74,11 +74,11 @@
             <tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">Seedkin</th><th scope="col">DiceBear</th><th scope="col">Boring Avatars</th><th scope="col">Jdenticon</th><th scope="col">minidenticons</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Pictures</th><td>Pixel characters: robots, animals, people and monsters</td><td>Dozens of styles, illustrated and abstract</td><td>Abstract shapes</td><td>Geometric identicons</td><td>Pixel identicons</td></tr>
+            <tr><th scope="row">Pictures</th><td>Pixel characters: robots, animals, people, monsters and elemental spirits</td><td>Dozens of styles, illustrated and abstract</td><td>Abstract shapes</td><td>Geometric identicons</td><td>Pixel identicons</td></tr>
             <tr><th scope="row">Faces</th><td>Yes</td><td>In many styles</td><td>No</td><td>No</td><td>No</td></tr>
             <tr><th scope="row">Runtime dependencies</th><td>None</td><td>None in the core; each style is a package</td><td>None, needs React</td><td>One</td><td>None</td></tr>
             <tr><th scope="row">Works without a framework</th><td>Yes</td><td>Yes</td><td>No, React only</td><td>Yes</td><td>Yes</td></tr>
-            <tr><th scope="row">Hosted HTTP API</th><td>No, on purpose</td><td>Yes</td><td colspan="3" class="na">Not compared</td></tr>
+            <tr><th scope="row">Hosted HTTP API</th><td>A preview: SVG image URLs</td><td>Yes</td><td colspan="3" class="na">Not compared</td></tr>
             <tr><th scope="row">Art licence</th><td>MIT, art included</td><td>Per style: CC0, CC BY 4.0 or MIT</td><td>MIT</td><td>MIT</td><td>MIT</td></tr>
           </tbody>
         </table>

@@ -7,6 +7,16 @@ any change to the avatar a seed draws is a major version.
 
 ## [Unreleased]
 
+### Changed
+
+- The npm description now matches the README's tagline: "Seeded pixel avatars, drawn as SVG: robots, animals, people, monsters and elemental spirits." It still said "robots first".
+
+### Site
+
+- Visits, copies and downloads are counted through the `peepless` script instead of a hand-written beacon. A page view now also says which kind of page it was (such as `/docs/*`), a visit where someone clicks, types or stays ten seconds counts as engaged, and nothing is sent from automated browsers. The privacy page says so, and lists the notes peepless keeps only in your browser.
+- The About page says every style keeps a face below 40px, lists elemental spirits among the pictures, and counts the image URLs (a preview) as the one way a seed reaches seedkin.dev.
+- `llms.txt` mentions the portrait entry points and the image URLs.
+
 ## [2.7.2] - 2026-11-28
 
 ### Fixed
@@ -16,6 +26,7 @@ any change to the avatar a seed draws is a major version.
 ### Site
 
 - The floating Support button opens a small menu with two ways to support: Buy me a coffee (on Ko-fi) and Star on GitHub.
+- A brand kit in `brand/`: logo, icons, guidelines and portfolio covers. The Seedkin name and logos are reserved (`brand/LICENSE`, `brand/TRADEMARKS.md`); every avatar the package draws stays MIT (ADR 0019).
 
 ## [2.7.1] - 2026-11-15
 

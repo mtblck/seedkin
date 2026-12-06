@@ -37,12 +37,18 @@ MIT, art included.
 - `animate: true` makes an avatar move (robots hover, blink and talk; sprites
   sway, wobble and drift), with CSS inside the SVG that holds still for reduced
   motion (ADR 0003, 0004, 0011).
+- Portraits (Preview, ADR 0018): `seedkin/<style>/portrait` draws a seed as a
+  64x64 game-style portrait in a seeded scene, and `duet()` puts two seeds face to face.
+  A portrait may change in a minor release; the avatar never does.
+- Image URLs (preview, ADR 0017): `seedkin.dev/api/2.x/<style>/svg?seed=...`
+  serves an avatar as SVG for anyone who can't install the package.
 
 ## Where it is now
 
 - Every style is Stable (ADR 0006, 0011, 0014): a seed keeps drawing the same
   avatar until 3.0. Until an app depends on Seedkin, plainly broken art may
   be fixed in a patch (ADR 0012).
-- seedkin.dev has a playground and docs for each style.
+- seedkin.dev has a playground and docs for each style, and a brand kit in
+  `brand/` keeps the Seedkin name and logos reserved (ADR 0019).
 - Next, BotCollector moves from `botling` 1.x to `seedkin` for its profiles'
   default avatars.
