@@ -14,7 +14,7 @@ any change to the avatar a seed draws is a major version.
 ### Site
 
 - Visits, copies and downloads are counted through the `peepless` script instead of a hand-written beacon. A page view now also says which kind of page it was (such as `/docs/*`), a visit where someone clicks, types or stays ten seconds counts as engaged, and nothing is sent from automated browsers. The privacy page says so, and lists the notes peepless keeps only in your browser.
-- The About page says every style keeps a face below 40px, names the Sprites, and counts the image URLs (a preview) as the one way a seed reaches seedkin.dev.
+- The About page says every style keeps a face below 40px, lists elemental spirits among the pictures, and counts the image URLs (a preview) as the one way a seed reaches seedkin.dev.
 - `llms.txt` mentions the portrait entry points and the image URLs.
 
 ## [2.7.2] - 2026-11-28
