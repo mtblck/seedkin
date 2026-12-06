@@ -38,7 +38,7 @@ MIT, art included.
   sway, wobble and drift), with CSS inside the SVG that holds still for reduced
   motion (ADR 0003, 0004, 0011).
 - Portraits (Preview, ADR 0018): `seedkin/<style>/portrait` draws a seed as a
-  64x64 game-style portrait in a seeded scene, and `duet()` puts two face to face.
+  64x64 game-style portrait in a seeded scene, and `duet()` puts two seeds face to face.
   A portrait may change in a minor release; the avatar never does.
 - Image URLs (preview, ADR 0017): `seedkin.dev/api/2.x/<style>/svg?seed=...`
   serves an avatar as SVG for anyone who can't install the package.
