@@ -16,7 +16,7 @@ styles are in `lab/`. README has the API and design notes; `docs/overview.md` th
 `npm run hosting:check` · `npm run release -- x.y.z` (the release PR; ADR 0016)
 
 PRs: open as drafts and mark them ready only when the work is done. Before marking
-one ready, run `/pr-review:review <n>` and fix what it finds; the `pr-review` plugin
+one ready, run `/proofmark:review <n>` and fix what it finds; the Proofmark plugin (`proofmark@mtblck`)
 (mtblck/claude-marketplace) holds the PR at draft until that review has run in the
 session. Marking it ready also triggers `.github/workflows/claude-review.yml`.
 

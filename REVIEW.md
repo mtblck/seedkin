@@ -1,6 +1,6 @@
 # Review focus
 
-Read by the `pr-review` skill (from the base branch) on top of CLAUDE.md.
+Read by the Proofmark `review` skill (from the base branch) on top of CLAUDE.md.
 
 ## What matters most here
 
