@@ -1,6 +1,6 @@
 // The family pages: the landing page's seed box, which grows one seed in every style and as
 // portraits, and the style strips on /styles/. Packaged styles come from the package build
-// (/lib); the lab ones from lab/preview.ts, bundled to /preview.js. Seeds stay in the URL hash.
+// (/lib); the lab ones from lab/preview.ts, imported as /preview.js. Seeds stay in the URL hash.
 
 import { beastie, beastieDataUri } from '/lib/styles/beastie/index.js';
 import { botling, botlingDataUri, randomSeed } from '/lib/styles/botling/index.js';

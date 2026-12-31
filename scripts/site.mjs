@@ -75,6 +75,7 @@ const sources = [partials.head, ...pages.map((f) => fs.readFileSync(path.join(si
 const scripts = await bundleSite({ root: ROOT, out, pages: sources });
 const info = new Map(); // each page's canonical URL, title and description
 const search = []; // /search.json, for the site search
+const built = new Map(); // each page's final HTML, to check its scripts exist
 for (const file of pages) {
   let page = fs
     .readFileSync(path.join(site, file), 'utf8')
@@ -114,6 +115,7 @@ for (const file of pages) {
   page = highlightPage(labelCells(scripts(page)));
   fs.mkdirSync(path.dirname(path.join(out, file)), { recursive: true });
   fs.writeFileSync(path.join(out, file), page);
+  built.set(file, page);
   const about = pageInfo(page);
   info.set(file.split(path.sep).join('/'), about);
   if (about.url && !about.noindex && about.title) {
@@ -164,9 +166,7 @@ for (const f of fs.readdirSync(site).filter((f) => f.endsWith('.css'))) {
   fs.copyFileSync(path.join(site, f), path.join(out, f));
 }
 // The classic (non-module) scripts run as they are: theme.js must run before first paint.
-for (const [, f] of sources.join('\n').matchAll(/<script (?:defer )?src="\/([\w-]+\.js)"/g)) {
-  if (fs.existsSync(path.join(site, f))) fs.copyFileSync(path.join(site, f), path.join(out, f));
-}
+for (const f of ['theme.js', 'analytics.js']) fs.copyFileSync(path.join(site, f), path.join(out, f));
 fs.copyFileSync(createRequire(import.meta.url).resolve('tipjar/style.css'), path.join(out, 'tipjar.css'));
 // peepless's drop-in counter, from the npm package (a devDependency), so it updates with npm, not by hand.
 fs.copyFileSync(createRequire(import.meta.url).resolve('peepless/peepless.js'), path.join(out, 'peepless.js'));
@@ -179,5 +179,11 @@ const font = (pkg, file, as) =>
     path.join(out, 'fonts', as),
   );
 font('@fontsource/silkscreen', 'silkscreen-latin-400-normal.woff2', 'silkscreen.woff2');
+
+// Every script a page loads must have been built or copied above; a miss would only show as a 404.
+for (const [file, html] of built) {
+  for (const [, src] of html.matchAll(/<(?:script\b[^>]*\bsrc|link rel="modulepreload" href)="(\/[^"]*)"/g))
+    if (!fs.existsSync(path.join(out, src))) throw new Error(`site/${file} loads ${src}, which the build didn't write`);
+}
 
 console.log(`built ${path.relative(ROOT, out)}/`);

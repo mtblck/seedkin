@@ -11,7 +11,7 @@ const LOADERS = {
 /**
  * Loads one style's portrait module.
  * @param {string} name - The style's name, such as snoot
- * @returns {Promise<{ portraitDataUri: (seed: string, options?: object) => string }>} The module, or a rejection for an unknown style
+ * @returns {Promise<{ portrait: (seed: string, options?: object) => string, portraitDataUri: (seed: string, options?: object) => string }>} The module, or a rejection for an unknown style
  */
 export function portraitLib(name) {
   const load = LOADERS[name];

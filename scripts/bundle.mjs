@@ -30,6 +30,7 @@ export async function bundleSite({ root, out, pages }) {
     minify: true,
     legalComments: 'none',
     metafile: true,
+    absWorkingDir: root,
     logLevel: 'warning',
     plugins: [
       {
@@ -47,12 +48,12 @@ export async function bundleSite({ root, out, pages }) {
     ],
   });
 
-  const url = (file) => `/${path.relative(out, path.resolve(file)).split(path.sep).join('/')}`;
+  const url = (file) => `/${path.relative(out, path.resolve(root, file)).split(path.sep).join('/')}`;
   const outputs = Object.entries(metafile.outputs).filter(([file]) => file.endsWith('.js'));
   const bySource = new Map(); // /x.js -> its bundle's URL and the chunks it imports up front
   for (const [file, meta] of outputs) {
     if (!meta.entryPoint) continue;
-    const src = `/${path.relative(site, path.resolve(meta.entryPoint)).split(path.sep).join('/')}`;
+    const src = `/${path.relative(site, path.resolve(root, meta.entryPoint)).split(path.sep).join('/')}`;
     const chunks = new Set();
     const walk = (f) => {
       for (const i of metafile.outputs[f].imports)
@@ -66,6 +67,9 @@ export async function bundleSite({ root, out, pages }) {
   }
 
   return (html) => {
+    for (const tag of html.match(/<script\b[^>]*type="module"[^>]*>/g) ?? [])
+      if (!tag.match(/^<script type="module" src="\/[\w-]+\.js">$/))
+        throw new Error(`write module scripts as <script type="module" src="/name.js">, not ${tag}`);
     const preloaded = new Set();
     return html.replace(MODULE, (_, src) => {
       const entry = bySource.get(src);
