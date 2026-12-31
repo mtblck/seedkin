@@ -254,7 +254,43 @@ describe('home page portrait queue', () => {
     await q.paint('abc', true);
     await q.see(bot, false);
     q.paint('def', true);
-    expect(bot).toMatchObject({ src: 'botling:abc', alt: 'The Botling for an earlier seed' });
+    expect(bot).toMatchObject({ src: 'botling:abc', alt: 'The Botling portrait, being redrawn' });
+  });
+
+  it('labels a portrait current again when the seed goes back to it', async () => {
+    const bot = img('botling');
+    const { calls, draw } = held();
+    const q = queue([bot], draw, true);
+    q.paint('abc', true);
+    calls[0]?.answer('botling:abc');
+    await tick();
+    await tick();
+    q.paint('abcd', true);
+    expect(bot.alt).toBe('The Botling portrait, being redrawn');
+    await tick();
+    const done = q.paint('abc', true);
+    calls[1]?.answer('botling:abcd');
+    await done;
+    expect(bot).toMatchObject({ src: 'botling:abc', alt: 'The Botling for this seed as a portrait' });
+  });
+
+  it('yields after every drawing, kept or thrown away', async () => {
+    const bot = img('botling');
+    const { calls, draw } = held();
+    let yields = 0;
+    const nextTask = () => {
+      yields++;
+      return tick();
+    };
+    const q = portraitQueue({ imgs: [bot], draw, nextTask, everywhere: () => true });
+    const done = q.paint('old', true);
+    q.paint('new', true);
+    calls[0]?.answer('x');
+    await tick();
+    await tick();
+    calls[1]?.answer('y');
+    await done;
+    expect([calls.length, yields]).toEqual([2, 2]);
   });
 
   it('removes a portrait whose style fails to load, and carries on', async () => {

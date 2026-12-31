@@ -3,6 +3,8 @@
 // IntersectionObserver; test/site.test.ts gives it fakes.
 
 const title = (name) => `${name[0].toUpperCase()}${name.slice(1)}`;
+const label = (name, stale) =>
+  stale ? `The ${title(name)} portrait, being redrawn` : `The ${title(name)} for this seed as a portrait`;
 
 /**
  * Draws a row of portrait images, one at a time, so each seed typed replaces the last.
@@ -37,7 +39,7 @@ export function portraitQueue({ imgs, draw, nextTask, everywhere }) {
         // A newer seed came while this one drew: the next pass draws that instead.
         if (key() === asked) {
           img.src = uri;
-          img.alt = `The ${title(name)} for this seed as a portrait`;
+          img.alt = label(name, false);
           shown.set(img, asked);
         }
       } catch {
@@ -52,7 +54,7 @@ export function portraitQueue({ imgs, draw, nextTask, everywhere }) {
     running ??= drain().finally(() => {
       running = undefined;
       // Asked for again between the last pass and here.
-      if (wanted !== undefined && next()) run();
+      if (wanted !== undefined && next()) return run();
     });
     return running;
   };
@@ -60,9 +62,8 @@ export function portraitQueue({ imgs, draw, nextTask, everywhere }) {
   return {
     paint(seed, animate) {
       wanted = { seed, animate };
-      // Until it's redrawn, a portrait of an earlier seed doesn't claim to be this one.
-      for (const img of imgs)
-        if (stale(img) && img.alt) img.alt = `The ${title(img.dataset.portrait)} for an earlier seed`;
+      // Until it's redrawn, a portrait of an earlier seed or setting doesn't claim to be this one.
+      for (const img of imgs) if (img.alt) img.alt = label(img.dataset.portrait, stale(img));
       return run();
     },
     see(img, visible) {
