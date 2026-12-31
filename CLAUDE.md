@@ -18,7 +18,7 @@ styles are in `lab/`. README has the API and design notes; `docs/overview.md` th
 PRs: open as drafts and mark them ready only when the work is done. Before marking
 one ready, run `/proofmark:review <n>` and fix what it finds; the Proofmark plugin (`proofmark@mtblck`)
 (mtblck/claude-marketplace) holds the PR at draft until that review has run in the
-session. Marking it ready also triggers `.github/workflows/claude-review.yml`.
+session. There is no Claude review in GitHub Actions: the local Proofmark review is the review.
 
 ## Load-bearing decisions
 
