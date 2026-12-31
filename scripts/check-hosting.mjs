@@ -36,6 +36,11 @@ const events = config.rewrites?.find((r) => r.source === '/_mb/events');
 if (events?.destination !== 'https://mattblack.space/boards/api/events')
   fail('vercel.json must rewrite /_mb/events to https://mattblack.space/boards/api/events');
 
+// The site build names /assets/ files by a hash of their content, so they can be cached for good.
+const assets = config.headers?.find((h) => h.source === '/assets/(.*)')?.headers ?? [];
+if (assets.find((h) => h.key === 'Cache-Control')?.value !== 'public, max-age=31536000, immutable')
+  fail('vercel.json must cache /assets/(.*) with Cache-Control: public, max-age=31536000, immutable');
+
 // Every page and partial under site/.
 const htmlFiles = fs
   .readdirSync(path.join(root, 'site'), { recursive: true })

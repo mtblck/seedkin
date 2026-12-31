@@ -1,6 +1,6 @@
 /**
- * The lab styles the site shows as previews, bundled by scripts/site.mjs into
- * dist-site/preview.js. Their art is unfrozen. Snoot, Beastie, Noggin and
+ * The lab styles the site shows as previews, imported by the site as /preview.js,
+ * which scripts/bundle.mjs maps here. Their art is unfrozen. Snoot, Beastie, Noggin and
  * Sprite are in the package now, so the site draws them from /lib instead.
  */
 import type { Frame } from '../src/core/types.js';

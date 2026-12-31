@@ -1,5 +1,5 @@
-// The Botling playground. Imports botling straight from the package build (copied to /lib by
-// scripts/site.mjs), so the page always shows what npm ships; site/playground.js does the rest.
+// The Botling playground. Imports botling straight from the package build (imported as /lib,
+// bundled by scripts/bundle.mjs), so the page always shows what npm ships; site/playground.js does the rest.
 import {
   botling,
   botlingDataUri,
