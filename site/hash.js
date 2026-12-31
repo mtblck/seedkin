@@ -1,4 +1,4 @@
-// The playground's and home page's URL hash, kept pure so test/site.test.ts can check it.
+// The playground's and home page's URL hash, kept pure so test/site-hash.test.ts can check it.
 // The hash holds the seed and any option off its default; it never reaches the server.
 
 /** The longest seed read from a link: the same as the seed box's maxlength and the image API. */

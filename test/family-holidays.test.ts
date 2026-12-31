@@ -76,7 +76,7 @@ describe.each(STYLES)('%s holiday palettes', (_, s) => {
 });
 
 // Noggin's holidays are outfits that keep the seed's skin and hair: see 'noggin holiday outfits'.
-describe.each(STYLES.filter(([name]) => name !== 'noggin'))('%s holiday palettes', (_, s) => {
+describe.each(STYLES.filter(([name]) => name !== 'noggin'))('%s holiday palettes in their own colours', (_, s) => {
   it('paints only its own colours', () => {
     for (const palette of Object.values(s.HOLIDAY_PALETTES) as Colours[]) {
       const allowed = new Set(Object.values(palette));

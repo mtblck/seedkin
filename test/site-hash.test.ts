@@ -92,7 +92,7 @@ describe('analytics URL strip', () => {
   });
 
   it('sends nothing on localhost or from a browser that opted out', () => {
-    for (const run of [load('localhost'), load('127.0.0.1'), load('seedkin.dev', true)]) {
+    for (const run of [load('localhost'), load('127.0.0.1'), load('[::1]'), load('seedkin.dev', true)]) {
       expect(run.vaq).toEqual([]);
       expect(run.scripts).toEqual([]);
     }

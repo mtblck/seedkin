@@ -1,4 +1,4 @@
-// Types for hash.js, so test/site.test.ts type-checks against the plain-JS site module.
+// Types for hash.js, so test/site-hash.test.ts type-checks against the plain-JS site module.
 export const MAX_SEED: number;
 export function cleanSeed(raw: string): string;
 export interface Group {
