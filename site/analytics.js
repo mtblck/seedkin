@@ -6,6 +6,13 @@
  */
 (() => {
   if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
+  // A browser opted out with ?mb-ignore isn't counted here either, as the privacy page says.
+  // peepless.js is deferred before this file, so it has already read the link and stored the note.
+  try {
+    if (localStorage.getItem('peepless:ignore') === '1') return;
+  } catch {
+    // Storage blocked: carry on, as peepless does.
+  }
   // The insights script reports the full URL, hash and all. Seeds live in the hash, so cut
   // it off before anything is sent. This is the queue @vercel/analytics' inject() uses.
   window.vaq = window.vaq || [];

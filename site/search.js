@@ -36,11 +36,17 @@ async function show() {
   const entries = await load();
   if (q !== input.value) return; // a newer keystroke is on its way
   if (!entries) {
-    list.innerHTML = '';
+    list.innerHTML = `<li class="search-note">Search couldn't load. Try again.</li>`;
     count.textContent = "Search couldn't load; try again";
     return;
   }
   const hits = find(entries, q);
+  // Say so on screen too when nothing matches, or the box looks broken rather than empty.
+  if (!hits.length && q.trim()) {
+    list.innerHTML = `<li class="search-note">No pages match \u201c${esc(q.trim())}\u201d</li>`;
+    count.textContent = 'No results';
+    return;
+  }
   list.innerHTML = hits
     .map(
       (h) =>
