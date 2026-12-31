@@ -898,6 +898,8 @@ dialog.search::backdrop {
 .search-note {
   padding: 10px 12px;
   color: var(--ink-2);
+  /* The query is shown as typed; a long unbroken one must wrap, not scroll the list sideways. */
+  overflow-wrap: anywhere;
 }
 dialog.search .search-results a {
   display: flex;
