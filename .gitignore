@@ -5,3 +5,4 @@ preview.html
 *.tgz
 dist-site/
 brand/dist/
+__pycache__/
