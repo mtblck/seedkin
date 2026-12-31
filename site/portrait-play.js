@@ -3,6 +3,7 @@
 // hidden if it can't load. Drawn as an image, since the CSP blocks the <style> inside an
 // inlined SVG.
 import { highlight } from '/highlight.js';
+import { portraitLib } from '/portrait-lib.js';
 import { save, sayer } from '/save.js';
 import { portraitOptions, portraitSnippet } from '/snippet.js';
 import { track } from '/track.js';
@@ -20,7 +21,7 @@ export function portraitPlay(name, state) {
   const card = $('portrait');
   if (!card) return () => {};
   let lib;
-  const load = () => (lib ??= import(`/lib/styles/${name}/portrait/index.js`));
+  const load = () => (lib ??= portraitLib(name));
   const say = sayer($('portrait-status'));
   let timer;
   let drawn;

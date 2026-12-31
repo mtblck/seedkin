@@ -21,6 +21,7 @@ any change to the avatar a seed draws is a major version.
 - The home page's "Try the playground" button and "Meet the …" links carry the seed you typed, as the avatar tiles already did.
 - The "Skip to content" link shows above the sticky header when it has keyboard focus.
 - No page scrolls sideways on a phone any more. Long code and image URLs wrap, the About comparison is one card per feature, and the docs tables stack into one block per row with each value named. The header also fits between 640 and 700px wide.
+- Pages load less JavaScript: each page's scripts are bundled and minified, so the home page fetches about 41 KB (gzipped) in 22 files instead of 90 KB in 96, and a style's playground loads only that style (24 to 27 KB, was about 100 KB). The bundles have hashed names and are cached for a year.
 
 ## [2.7.2] - 2026-11-28
 

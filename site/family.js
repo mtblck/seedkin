@@ -7,6 +7,7 @@ import { botling, botlingDataUri, randomSeed } from '/lib/styles/botling/index.j
 import { noggin, nogginDataUri } from '/lib/styles/noggin/index.js';
 import { snoot, snootDataUri } from '/lib/styles/snoot/index.js';
 import { sprite, spriteDataUri } from '/lib/styles/sprite/index.js';
+import { portraitLib } from '/portrait-lib.js';
 import { PREVIEWS } from '/preview.js';
 
 // The landing page's Animate button, on by default (its aria-pressed in the HTML) unless the
@@ -66,7 +67,7 @@ function paint(seed) {
   portraitTimer = setTimeout(() => {
     for (const img of portraits) {
       const name = img.dataset.portrait;
-      PORTRAIT[name] ??= import(`/lib/styles/${name}/portrait/index.js`);
+      PORTRAIT[name] ??= portraitLib(name);
       PORTRAIT[name]
         .then(({ portraitDataUri }) => {
           img.src = portraitDataUri(seed, { size: 192, animate, title: null });

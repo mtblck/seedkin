@@ -110,7 +110,7 @@ describe('hosting:check', () => {
     expect(check('.').status).toBe(0);
   });
 
-  it('fails on inline scripts, handlers, style attributes, unsafe-inline and a missing events rewrite', () => {
+  it('fails on inline scripts, handlers, style attributes, unsafe-inline, a missing events rewrite or asset cache', () => {
     const result = check('test/fixtures/bad-hosting');
     expect(result.status).toBe(1);
     for (const problem of [
@@ -119,6 +119,7 @@ describe('hosting:check', () => {
       'inline event handler',
       'style attribute in site/app.js',
       'rewrite /_mb/events',
+      'cache /assets/',
     ]) {
       expect(result.stderr).toContain(problem);
     }

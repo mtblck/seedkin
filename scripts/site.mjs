@@ -1,7 +1,7 @@
 // npm run site: builds seedkin.dev into dist-site/ (Vercel runs this). Every index.html
-// under site/ is a page, filled in from site/partials/. The package build (dist/) is copied
-// to /lib, so the playground always runs exactly what npm ships; the preview styles from
-// lab/ are bundled to /preview.js, since they aren't in the package yet. Docs pages also get
+// under site/ is a page, filled in from site/partials/. Each page's module scripts are bundled
+// with the package build (dist/) by scripts/bundle.mjs, so the playground always runs exactly what
+// npm ships, and with the preview styles from lab/, since they aren't in the package yet. Docs pages also get
 // their sidebar, contents and previous/next links from scripts/docs.mjs, and style pages
 // their playground and "Use it" section from scripts/styles.mjs.
 import fs from 'node:fs';
@@ -12,6 +12,7 @@ import { gzipSync } from 'node:zlib';
 import { buildSync } from 'esbuild';
 import { tipjar } from 'tipjar';
 import { highlightPage } from '../site/highlight.js';
+import { bundleSite } from './bundle.mjs';
 import { changelog } from './changelog.mjs';
 import { crumb, DOCS, docsNav, docsSlug, pager, toc } from './docs.mjs';
 import { ogImage, styleOgImage } from './og.mjs';
@@ -35,15 +36,6 @@ const LOGO = { shape: 'square', palette: PALETTES.findIndex((p) => p.name === 'I
 const logo = botling(LOGO_SEED, { ...LOGO, size: 32 });
 const icon = botling(LOGO_SEED, { ...LOGO, size: 64, detail: 'small' });
 
-// Preload every module of the package, so the browser fetches them together rather than
-// finding each import only after the one before it has loaded. Portraits are left out: they're
-// heavy, so the pages that show them load them when they draw.
-const preloads = fs
-  .readdirSync(dist, { recursive: true })
-  .filter((f) => f.endsWith('.js') && !f.split(path.sep).includes('portrait'))
-  .sort()
-  .map((f) => `<link rel="modulepreload" href="/lib/${f.split(path.sep).join('/')}" />`)
-  .join('\n  ');
 // Figures the pages quote, measured here so they can't drift: the package version, and what
 // one style costs an app (its entry point bundled, minified and gzipped).
 const { version } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
@@ -79,6 +71,8 @@ const pages = fs
   .readdirSync(site, { recursive: true })
   .filter((f) => path.basename(f) === 'index.html' || f === '404.html')
   .sort();
+const sources = [partials.head, ...pages.map((f) => fs.readFileSync(path.join(site, f), 'utf8'))];
+const scripts = await bundleSite({ root: ROOT, out, pages: sources });
 const info = new Map(); // each page's canonical URL, title and description
 const search = []; // /search.json, for the site search
 for (const file of pages) {
@@ -87,7 +81,6 @@ for (const file of pages) {
     .replace(/{{(head|header|footer)}}/g, (_, name) => partials[name])
     .replaceAll('{{tipjar}}', tip)
     .replaceAll('{{logo}}', logo)
-    .replaceAll('{{preloads}}', preloads)
     .replace(/{{(version|botling-kb)}}/g, (_, name) => figures[name]);
   if (file.split(path.sep).join('/') === 'changelog/index.html') {
     page = page.replace(
@@ -118,7 +111,7 @@ for (const file of pages) {
   }
   if (page.includes('{{')) throw new Error(`site/${file} has a placeholder the build doesn't fill`);
   // After the placeholder check: highlighting decodes the {&#123; that keeps samples from looking like one.
-  page = highlightPage(labelCells(page));
+  page = highlightPage(labelCells(scripts(page)));
   fs.mkdirSync(path.dirname(path.join(out, file)), { recursive: true });
   fs.writeFileSync(path.join(out, file), page);
   const about = pageInfo(page);
@@ -167,22 +160,16 @@ const sections = [
 fs.writeFileSync(path.join(out, 'llms.txt'), llms({ version, sections }));
 fs.writeFileSync(path.join(out, 'icon.svg'), icon);
 fs.writeFileSync(path.join(out, 'og.png'), ogImage(lib));
-for (const f of fs.readdirSync(site).filter((f) => /\.(js|css)$/.test(f))) {
+for (const f of fs.readdirSync(site).filter((f) => f.endsWith('.css'))) {
   fs.copyFileSync(path.join(site, f), path.join(out, f));
+}
+// The classic (non-module) scripts run as they are: theme.js must run before first paint.
+for (const [, f] of sources.join('\n').matchAll(/<script (?:defer )?src="\/([\w-]+\.js)"/g)) {
+  if (fs.existsSync(path.join(site, f))) fs.copyFileSync(path.join(site, f), path.join(out, f));
 }
 fs.copyFileSync(createRequire(import.meta.url).resolve('tipjar/style.css'), path.join(out, 'tipjar.css'));
 // peepless's drop-in counter, from the npm package (a devDependency), so it updates with npm, not by hand.
 fs.copyFileSync(createRequire(import.meta.url).resolve('peepless/peepless.js'), path.join(out, 'peepless.js'));
-buildSync({
-  entryPoints: [path.join(ROOT, 'lab/preview.ts')],
-  outfile: path.join(out, 'preview.js'),
-  bundle: true,
-  format: 'esm',
-  minify: true,
-  target: 'es2020',
-  legalComments: 'none',
-});
-fs.cpSync(dist, path.join(out, 'lib'), { recursive: true, filter: (f) => !f.endsWith('.d.ts') && !f.endsWith('.map') });
 
 // Fonts, self-hosted: the CSP allows font-src 'self' only.
 const req = createRequire(import.meta.url);
