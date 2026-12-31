@@ -698,7 +698,6 @@ ol.features > li::before {
   }
   .compare tbody th {
     padding-bottom: 8px;
-    white-space: normal;
   }
   .compare tr > :nth-child(2) {
     margin-inline: -8px;
@@ -728,7 +727,11 @@ ol.features > li::before {
 }
 .compare tbody th {
   font-weight: 600;
-  white-space: nowrap;
+}
+@media (min-width: 821px) {
+  .compare tbody th {
+    white-space: nowrap;
+  }
 }
 /* Seedkin's own column. */
 .compare tr > :nth-child(2) {
@@ -1122,8 +1125,9 @@ ol.features > li::before {
   margin-top: 40px;
 }
 /* On a phone a table stacks into one block per row, each value named by its column
-   (data-label, from scripts/tables.mjs). Docs tables here; the style pages' options too. */
-@media (max-width: 640px) {
+   (data-label, from scripts/tables.mjs). Docs tables here; the style pages' options too.
+   Below 760px a four-column table squeezes its values a letter or two a line. */
+@media (max-width: 760px) {
   :is(.prose, .use .options-table) thead {
     display: none;
   }

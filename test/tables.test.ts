@@ -27,4 +27,15 @@ describe('labelCells', () => {
     const html = '<p>a</p><table><tbody><tr><td>1</td><td>2</td></tr></tbody></table>';
     expect(labelCells(html)).toBe(html);
   });
+
+  it("escapes quotes in a heading, reads the head's last row, and keeps tables apart", () => {
+    const one =
+      '<table><thead><tr><th colspan="2">Group</th></tr><tr><th>Name</th><th>Say "hi" &amp; go</th></tr></thead>' +
+      '<tbody><tr><td>a</td><td>b</td></tr></tbody></table>';
+    const two =
+      '<table><thead><tr><th>X</th><th>Y</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table>';
+    const out = labelCells(one + two);
+    expect(out).toContain('<td data-label="Say &quot;hi&quot; &amp; go">b</td>');
+    expect(out).toContain('<td data-label="Y">2</td>');
+  });
 });
