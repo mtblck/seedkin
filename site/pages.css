@@ -671,18 +671,45 @@ ol.features > li::before {
   border-collapse: collapse;
   font-size: 0.92rem;
 }
-/* Wraps rather than scrolls on a phone: a scrolling region would need to be focusable. */
-@media (max-width: 720px) {
-  .compare table {
-    font-size: 0.78rem;
+/* On a phone each row is its own card, each value named by its library (data-label, from
+   scripts/tables.mjs), rather than six columns squeezed to a few letters each. The six columns
+   need about 760px. */
+@media (max-width: 820px) {
+  .compare .table-box {
+    background: none;
+    border: 0;
   }
-  .compare th,
-  .compare td {
-    padding: 8px 6px;
-    overflow-wrap: anywhere;
+  .compare :is(table, tbody, tr, th, td) {
+    display: block;
+  }
+  .compare thead {
+    display: none;
+  }
+  .compare tbody tr {
+    margin-bottom: 12px;
+    padding: 14px 16px;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+  }
+  .compare tbody tr > * {
+    padding: 4px 0;
+    border: 0;
   }
   .compare tbody th {
+    padding-bottom: 8px;
     white-space: normal;
+  }
+  .compare tr > :nth-child(2) {
+    margin-inline: -8px;
+    padding-inline: 8px;
+    border-radius: 6px;
+  }
+  .compare td::before {
+    content: attr(data-label) ": ";
+    color: var(--ink-2);
+    font-style: normal;
+    font-weight: 600;
   }
 }
 .compare th,
@@ -1094,21 +1121,27 @@ ol.features > li::before {
 .use .pager {
   margin-top: 40px;
 }
+/* On a phone a table stacks into one block per row, each value named by its column
+   (data-label, from scripts/tables.mjs). Docs tables here; the style pages' options too. */
 @media (max-width: 640px) {
-  .use .options-table thead {
+  :is(.prose, .use .options-table) thead {
     display: none;
   }
-  .use .options-table tr {
+  :is(.prose table, .use .options-table) tr {
     display: block;
     padding: 10px 0;
     border-bottom: 1px solid var(--rule);
   }
-  .use .options-table td {
+  :is(.prose, .use .options-table) td {
     display: block;
     padding: 2px 14px;
     border: 0;
   }
-  .use .options-table td[data-label]::before {
+  .prose td:first-child {
+    white-space: normal;
+    font-weight: 600;
+  }
+  :is(.prose, .use .options-table) td[data-label]::before {
     content: attr(data-label) ": ";
     color: var(--ink-2);
   }
