@@ -18,6 +18,7 @@ import { ogImage, styleOgImage } from './og.mjs';
 import { searchEntries } from './search.mjs';
 import { jsonLd, llms, pageInfo, robots, sitemap } from './seo.mjs';
 import { playground, STYLES, styleGuide, styleOf, styleTabs } from './styles.mjs';
+import { labelCells } from './tables.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const out = path.join(ROOT, 'dist-site');
@@ -117,7 +118,7 @@ for (const file of pages) {
   }
   if (page.includes('{{')) throw new Error(`site/${file} has a placeholder the build doesn't fill`);
   // After the placeholder check: highlighting decodes the {&#123; that keeps samples from looking like one.
-  page = highlightPage(page);
+  page = highlightPage(labelCells(page));
   fs.mkdirSync(path.dirname(path.join(out, file)), { recursive: true });
   fs.writeFileSync(path.join(out, file), page);
   const about = pageInfo(page);

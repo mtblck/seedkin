@@ -138,6 +138,8 @@ pre {
   font-size: 0.86em;
 }
 :not(pre) > code {
+  /* Long URLs and names in prose break rather than push the page sideways on a phone. */
+  overflow-wrap: anywhere;
   background: var(--paper-sunk);
   padding: 0.1em 0.35em;
   border-radius: 4px;
@@ -923,7 +925,9 @@ dialog.search .search-results a:focus-visible {
   font-size: 0.85rem;
   color: var(--ink-2);
 }
-@media (max-width: 640px) {
+/* Icon only below 700px, so the bar's links, search and theme still fit on one row above the
+   640px fold. */
+@media (max-width: 700px) {
   .search-btn {
     width: 38px;
     justify-content: center;

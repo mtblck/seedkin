@@ -20,6 +20,7 @@ any change to the avatar a seed draws is a major version.
 - Search says on screen when no page matches, or when it couldn't load, instead of showing an empty box.
 - The home page's "Try the playground" button and "Meet the …" links carry the seed you typed, as the avatar tiles already did.
 - The "Skip to content" link shows above the sticky header when it has keyboard focus.
+- No page scrolls sideways on a phone any more. Long code and image URLs wrap, the About comparison is one card per feature, and the docs tables stack into one block per row with each value named. The header also fits between 640 and 700px wide.
 
 ## [2.7.2] - 2026-11-28
 
