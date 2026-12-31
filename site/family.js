@@ -2,6 +2,7 @@
 // portraits, and the style strips on /styles/. Packaged styles come from the package build
 // (/lib); the lab ones from lab/preview.ts, imported as /preview.js. Seeds stay in the URL hash.
 
+import { parseHash, toHash } from '/hash.js';
 import { beastie, beastieDataUri } from '/lib/styles/beastie/index.js';
 import { botling, botlingDataUri, randomSeed } from '/lib/styles/botling/index.js';
 import { noggin, nogginDataUri } from '/lib/styles/noggin/index.js';
@@ -91,7 +92,7 @@ function saveHash(seed) {
   clearTimeout(hashTimer);
   hashTimer = setTimeout(() => {
     try {
-      history.replaceState(null, '', `#${new URLSearchParams({ seed })}`);
+      history.replaceState(null, '', `#${toHash({ seed })}`);
     } catch {
       /* throttled or blocked: only the link lags */
     }
@@ -104,7 +105,7 @@ animate = $('animate')?.getAttribute('aria-pressed') === 'true';
 const input = $('seed');
 if (input) {
   const readHash = () => {
-    input.value = new URLSearchParams(location.hash.slice(1)).get('seed')?.replace(/[\r\n]+/g, '') ?? randomSeed();
+    input.value = parseHash(location.hash, [], {}).seed ?? randomSeed();
     update(input.value);
   };
   input.addEventListener('input', () => {

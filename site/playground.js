@@ -2,6 +2,7 @@
 // column, and the options beside it. A style page passes its functions and option groups
 // (site/botling.js, site/snoot.js). State lives in the URL hash, which never reaches the
 // server or analytics: seeds stay in the browser.
+import { parseHash, toHash } from '/hash.js';
 import { highlight } from '/highlight.js';
 import { pickAcross } from '/pick.js';
 import { portraitPlay } from '/portrait-play.js';
@@ -65,7 +66,6 @@ export function playground(style) {
   const { name, noun, draw: drawStyle, dataUri, randomSeed, holidays = {}, groups } = style;
   const DEFAULTS = {};
   for (const g of groups) DEFAULTS[g.name] ??= g.choices[0][0];
-  const KEYS = Object.keys(DEFAULTS);
   const state = { seed: '', ...DEFAULTS };
   const options = (extra) => optionsFor(state, extra, holidays);
   const snippet = () => snippetFor(state, name);
@@ -77,10 +77,8 @@ export function playground(style) {
   function saveHash() {
     clearTimeout(hashTimer);
     hashTimer = setTimeout(() => {
-      const hash = new URLSearchParams({ seed: state.seed });
-      for (const k of KEYS) if (state[k] !== DEFAULTS[k]) hash.set(k, state[k]);
       try {
-        history.replaceState(null, '', `#${hash}`);
+        history.replaceState(null, '', `#${toHash(state, DEFAULTS)}`);
       } catch {
         /* throttled or blocked: the avatar still draws, only the link lags */
       }
@@ -107,7 +105,7 @@ export function playground(style) {
     $('animate').setAttribute('aria-pressed', String(state.motion === 'on'));
     for (const input of document.querySelectorAll('.choices input')) input.checked = state[input.name] === input.value;
     for (const link of document.querySelectorAll('[data-to]')) {
-      link.href = `/styles/${link.dataset.to}/#${new URLSearchParams({ seed: state.seed })}`;
+      link.href = `/styles/${link.dataset.to}/#${toHash({ seed: state.seed })}`;
     }
     saveHash();
   }
@@ -324,14 +322,8 @@ export function playground(style) {
 
   /** Loads the state from the URL hash: on load, and when a shared link is opened in this tab. */
   function readHash() {
-    const fromHash = new URLSearchParams(location.hash.slice(1));
-    // A text input can't hold a line break, so drop them rather than draw an avatar the box can't show.
-    state.seed = fromHash.get('seed')?.replace(/[\r\n]+/g, '') ?? randomSeed();
-    for (const k of KEYS) {
-      const v = fromHash.get(k);
-      const known = groups.some((g) => g.name === k && g.choices.some(([value]) => value === v));
-      state[k] = known ? v : DEFAULTS[k];
-    }
+    const { seed, options: chosen } = parseHash(location.hash, groups, DEFAULTS);
+    Object.assign(state, chosen, { seed: seed ?? randomSeed() });
     $('seed').value = state.seed;
     draw();
     gallery();

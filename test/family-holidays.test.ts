@@ -47,7 +47,7 @@ const SEEDS = ['a', 'b', 'mtblck', 'botcollector', 'ada', 'grace'];
 const colours = (svg: string): Set<string> =>
   new Set([...svg.matchAll(/(?:fill|stroke)="(#[^"]+)"/g)].map((m) => m[1] as string));
 
-describe.each(STYLES)('%s holiday palettes', (name, s) => {
+describe.each(STYLES)('%s holiday palettes', (_, s) => {
   const holidays = Object.entries(s.HOLIDAY_PALETTES) as [string, Colours][];
 
   it('has the same six holidays as every other style, in calendar order', () => {
@@ -73,9 +73,12 @@ describe.each(STYLES)('%s holiday palettes', (name, s) => {
     expect(Object.isFrozen(s.HOLIDAY_PALETTES)).toBe(true);
     for (const [, p] of holidays) expect(Object.isFrozen(p)).toBe(true);
   });
+});
 
-  it.runIf(name !== 'noggin')('paints only its own colours', () => {
-    for (const [, palette] of holidays) {
+// Noggin's holidays are outfits that keep the seed's skin and hair: see 'noggin holiday outfits'.
+describe.each(STYLES.filter(([name]) => name !== 'noggin'))('%s holiday palettes', (_, s) => {
+  it('paints only its own colours', () => {
+    for (const palette of Object.values(s.HOLIDAY_PALETTES) as Colours[]) {
       const allowed = new Set(Object.values(palette));
       for (const seed of SEEDS) for (const used of colours(s.draw(seed, { palette }))) expect(allowed).toContain(used);
     }

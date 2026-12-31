@@ -1,0 +1,251 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`beastie holiday corpus > pins the christmas markup, still and animated 1`] = `
+{
+  "full": "7de26b74317aadcd",
+  "fullAnimated": "033dcf6d2c215dbc",
+  "small": "73a7aed14f88a947",
+}
+`;
+
+exports[`beastie holiday corpus > pins the fourthOfJuly markup, still and animated 1`] = `
+{
+  "full": "982add20e688c7d2",
+  "fullAnimated": "67de841048114fe8",
+  "small": "43957768504d9bbf",
+}
+`;
+
+exports[`beastie holiday corpus > pins the halloween markup, still and animated 1`] = `
+{
+  "full": "856e0e4c8ce2ee3d",
+  "fullAnimated": "5b5d9d395714d839",
+  "small": "2fa1db641ebaf1ca",
+}
+`;
+
+exports[`beastie holiday corpus > pins the holiday colours 1`] = `"0265a12bb560073e"`;
+
+exports[`beastie holiday corpus > pins the newYear markup, still and animated 1`] = `
+{
+  "full": "e892ca5eb52f4df2",
+  "fullAnimated": "a6395cc5d9fbb6da",
+  "small": "1ce2c8f89aa9b243",
+}
+`;
+
+exports[`beastie holiday corpus > pins the stPatricks markup, still and animated 1`] = `
+{
+  "full": "2c08d28f0f105a2e",
+  "fullAnimated": "68ef0d1b0956793a",
+  "small": "b9e6bd064d96f998",
+}
+`;
+
+exports[`beastie holiday corpus > pins the valentines markup, still and animated 1`] = `
+{
+  "full": "36e5255827dfea76",
+  "fullAnimated": "ea48380802a909cc",
+  "small": "22229dcb50f0e430",
+}
+`;
+
+exports[`botling holiday corpus > pins the christmas markup, still and animated 1`] = `
+{
+  "full": "023899bde891aab6",
+  "fullAnimated": "25c18ccd0e37f3e3",
+  "small": "85e1490ff785acee",
+}
+`;
+
+exports[`botling holiday corpus > pins the fourthOfJuly markup, still and animated 1`] = `
+{
+  "full": "da1764b0f55660bd",
+  "fullAnimated": "0abe05c7f8a1b5f5",
+  "small": "0aa052f4298aaac9",
+}
+`;
+
+exports[`botling holiday corpus > pins the halloween markup, still and animated 1`] = `
+{
+  "full": "0c7f14dd1a3c02b2",
+  "fullAnimated": "aadf4f72826e5597",
+  "small": "d72684b56ce101d2",
+}
+`;
+
+exports[`botling holiday corpus > pins the holiday colours 1`] = `"6618f902d77c56a7"`;
+
+exports[`botling holiday corpus > pins the newYear markup, still and animated 1`] = `
+{
+  "full": "c93231b0da55dc6a",
+  "fullAnimated": "8554306eae46b1c4",
+  "small": "b252d24e54d84bb1",
+}
+`;
+
+exports[`botling holiday corpus > pins the stPatricks markup, still and animated 1`] = `
+{
+  "full": "7492096c77ef86b8",
+  "fullAnimated": "e692d7e838a23015",
+  "small": "2bb34d4b8d1b3c5d",
+}
+`;
+
+exports[`botling holiday corpus > pins the valentines markup, still and animated 1`] = `
+{
+  "full": "c1e07dcd019cdf71",
+  "fullAnimated": "5693d5df0dace541",
+  "small": "f2eff5f67cc17fe4",
+}
+`;
+
+exports[`noggin holiday corpus > pins the christmas markup, still and animated 1`] = `
+{
+  "full": "1b7d478dee0f2153",
+  "fullAnimated": "0051422e2b2fdc1a",
+  "small": "c13d1bf9fcfed2b3",
+}
+`;
+
+exports[`noggin holiday corpus > pins the fourthOfJuly markup, still and animated 1`] = `
+{
+  "full": "1fbde77270032189",
+  "fullAnimated": "0b176d3d257ce2b9",
+  "small": "df5d43e1c6f725e0",
+}
+`;
+
+exports[`noggin holiday corpus > pins the halloween markup, still and animated 1`] = `
+{
+  "full": "9a65765e0e4882a6",
+  "fullAnimated": "d280996f48af001f",
+  "small": "09cb59775cef3bab",
+}
+`;
+
+exports[`noggin holiday corpus > pins the holiday colours 1`] = `"3c7e34ebaaf36013"`;
+
+exports[`noggin holiday corpus > pins the newYear markup, still and animated 1`] = `
+{
+  "full": "7e54ca576b55512c",
+  "fullAnimated": "f33d4ad43b1c7087",
+  "small": "ebc5f1382e04380d",
+}
+`;
+
+exports[`noggin holiday corpus > pins the stPatricks markup, still and animated 1`] = `
+{
+  "full": "c17680a65d097ef9",
+  "fullAnimated": "05edc9168e537841",
+  "small": "bec2f78bcbe26100",
+}
+`;
+
+exports[`noggin holiday corpus > pins the valentines markup, still and animated 1`] = `
+{
+  "full": "d85fec015852b9e2",
+  "fullAnimated": "c084aca4774dcc15",
+  "small": "8303514096d2df07",
+}
+`;
+
+exports[`snoot holiday corpus > pins the christmas markup, still and animated 1`] = `
+{
+  "full": "3c32eca82cd1a52b",
+  "fullAnimated": "c30b40b354399052",
+  "small": "f5cbb597f9f1794d",
+}
+`;
+
+exports[`snoot holiday corpus > pins the fourthOfJuly markup, still and animated 1`] = `
+{
+  "full": "67966905e439bc92",
+  "fullAnimated": "9a06e05a6ea477be",
+  "small": "62b93b0bb7f59ef6",
+}
+`;
+
+exports[`snoot holiday corpus > pins the halloween markup, still and animated 1`] = `
+{
+  "full": "ab0b1acd221c4900",
+  "fullAnimated": "5b98a8782cb8832a",
+  "small": "27b1b75af84e261b",
+}
+`;
+
+exports[`snoot holiday corpus > pins the holiday colours 1`] = `"5fdf4f432071665a"`;
+
+exports[`snoot holiday corpus > pins the newYear markup, still and animated 1`] = `
+{
+  "full": "50af1008a1b34087",
+  "fullAnimated": "9a3cc987dbbb17c2",
+  "small": "f5c687cb86bc22ca",
+}
+`;
+
+exports[`snoot holiday corpus > pins the stPatricks markup, still and animated 1`] = `
+{
+  "full": "d3223b388b71a822",
+  "fullAnimated": "f935fbf0d3f842b4",
+  "small": "8b1d2d47df7a1fa1",
+}
+`;
+
+exports[`snoot holiday corpus > pins the valentines markup, still and animated 1`] = `
+{
+  "full": "5b526787d1eaf89e",
+  "fullAnimated": "8d30aa1ebc2390a3",
+  "small": "5b83a407deff0808",
+}
+`;
+
+exports[`sprite holiday corpus > pins the christmas markup, still and animated 1`] = `
+{
+  "full": "39a3cf68a782a2cb",
+  "fullAnimated": "46ee9d3240f59330",
+  "small": "9d49682ade98df98",
+}
+`;
+
+exports[`sprite holiday corpus > pins the fourthOfJuly markup, still and animated 1`] = `
+{
+  "full": "4e2687f6af4b4951",
+  "fullAnimated": "0579d41ff38218f2",
+  "small": "92b1dcc206dd45c4",
+}
+`;
+
+exports[`sprite holiday corpus > pins the halloween markup, still and animated 1`] = `
+{
+  "full": "ad814da86a2f2e47",
+  "fullAnimated": "6b957c7c9a8fef5e",
+  "small": "15c236c92a7d2cc5",
+}
+`;
+
+exports[`sprite holiday corpus > pins the holiday colours 1`] = `"6b6bba95e2861cff"`;
+
+exports[`sprite holiday corpus > pins the newYear markup, still and animated 1`] = `
+{
+  "full": "7d27d5ff389b7eb2",
+  "fullAnimated": "170997f0d8475e71",
+  "small": "f1787972e6335d25",
+}
+`;
+
+exports[`sprite holiday corpus > pins the stPatricks markup, still and animated 1`] = `
+{
+  "full": "dc55332b9a203256",
+  "fullAnimated": "89a46a344fda11b6",
+  "small": "28e4121f8c1df58c",
+}
+`;
+
+exports[`sprite holiday corpus > pins the valentines markup, still and animated 1`] = `
+{
+  "full": "189b87a9a17c18a7",
+  "fullAnimated": "fd755ea9de3beb3e",
+  "small": "2802f8f948dfb6b2",
+}
+`;
