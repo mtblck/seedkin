@@ -125,7 +125,8 @@ a:hover {
   left: 16px;
   background: var(--card);
   padding: 6px 10px;
-  z-index: 3;
+  /* Above the sticky header (z-index 10), or the focused link is hidden under it. */
+  z-index: 20;
 }
 .wrap {
   width: min(1120px, 100% - 32px);
@@ -893,6 +894,10 @@ dialog.search::backdrop {
 }
 .search-results:empty {
   display: none;
+}
+.search-note {
+  padding: 10px 12px;
+  color: var(--ink-2);
 }
 dialog.search .search-results a {
   display: flex;

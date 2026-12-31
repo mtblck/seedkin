@@ -16,6 +16,10 @@ any change to the avatar a seed draws is a major version.
 - Visits, copies and downloads are counted through the `peepless` script instead of a hand-written beacon. A page view now also says which kind of page it was (such as `/docs/*`), a visit where someone clicks, types or stays ten seconds counts as engaged, and nothing is sent from automated browsers. The privacy page says so, and lists the notes peepless keeps only in your browser.
 - The About page says every style keeps a face below 40px, lists elemental spirits among the pictures, and counts the image URLs (a preview) as the one way a seed reaches seedkin.dev.
 - `llms.txt` mentions the portrait entry points and the image URLs.
+- Opening a link with `?mb-ignore` now keeps Vercel Analytics from counting that browser too, as the privacy page says; before, only the peepless counts stopped.
+- Search says on screen when no page matches, or when it couldn't load, instead of showing an empty box.
+- The home page's "Try the playground" button and "Meet the …" links carry the seed you typed, as the avatar tiles already did.
+- The "Skip to content" link shows above the sticky header when it has keyboard focus.
 
 ## [2.7.2] - 2026-11-28
 
