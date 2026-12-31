@@ -7,16 +7,20 @@ import path from 'node:path';
 import { build } from 'esbuild';
 
 const MODULE = /<script type="module" src="(\/[\w-]+\.js)"><\/script>/g;
+// A module worker a page's script starts, named on an element as data-worker="/x.js".
+const WORKER = /data-worker="(\/[\w-]+\.js)"/g;
 
 /**
  * Bundles the module scripts the given pages load into `<out>/assets/`.
  * @param {{ root: string, out: string, pages: string[] }} options - The repo root, the site's
  *   output directory, and the HTML of every page
  * @returns {Promise<(html: string) => string>} Rewrites a page's module scripts to their bundles,
- *   each followed by modulepreloads for the chunks it imports, so they load together
+ *   each followed by modulepreloads for the chunks it imports, so they load together, and its
+ *   data-worker attributes to theirs
  */
 export async function bundleSite({ root, out, pages }) {
-  const entries = [...new Set(pages.flatMap((html) => [...html.matchAll(MODULE)].map((m) => m[1])))].sort();
+  const sources = (html) => [...html.matchAll(MODULE), ...html.matchAll(WORKER)].map((m) => m[1]);
+  const entries = [...new Set(pages.flatMap(sources))].sort();
   const dist = path.join(root, 'dist');
   const site = path.join(root, 'site');
   const { metafile } = await build({
@@ -71,9 +75,15 @@ export async function bundleSite({ root, out, pages }) {
       if (!tag.match(/^<script type="module" src="\/[\w-]+\.js">$/))
         throw new Error(`write module scripts as <script type="module" src="/name.js">, not ${tag}`);
     const preloaded = new Set();
-    return html.replace(MODULE, (_, src) => {
+    const bundle = (src) => {
       const entry = bySource.get(src);
       if (!entry) throw new Error(`no bundle for ${src}`);
+      return entry;
+    };
+    // A worker's chunks load when it starts, so the page doesn't preload them.
+    const page = html.replace(WORKER, (_, src) => `data-worker="${bundle(src).url}"`);
+    return page.replace(MODULE, (_, src) => {
+      const entry = bundle(src);
       const links = entry.chunks
         .filter((c) => !preloaded.has(c) && preloaded.add(c))
         .map((c) => `\n  <link rel="modulepreload" href="${c}" />`);

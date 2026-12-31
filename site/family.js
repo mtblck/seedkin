@@ -58,26 +58,105 @@ function grow(seed, selector = '[data-avatar]:not([data-seed])') {
   }
 }
 
-// The landing page's portraits of the seed. Each style's portrait code loads on first use, and
-// a portrait takes 5 to 100ms to draw, so typing redraws them in a debounce, not every key.
+// The landing page's portraits of the seed. A portrait takes 5 to 25ms to draw, several times
+// that on a slow phone, so typing redraws them in a debounce, in a worker where the browser
+// starts one, and else here, one portrait per task with a yield between, so a key pressed
+// meanwhile isn't kept waiting. Only portraits on screen are drawn, the rest when they scroll
+// into view, and a newer seed takes over from an older one between portraits.
 const portraits = [...document.querySelectorAll('img[data-portrait]')];
 const PORTRAIT = {};
+const onScreen = new Set();
+const shown = new WeakMap();
+let wanted;
+let painting = false;
 let portraitTimer;
+const want = () => (wanted === undefined ? undefined : `${animate}:${wanted}`);
+const nextTask = () =>
+  globalThis.scheduler?.yield ? globalThis.scheduler.yield() : new Promise((go) => setTimeout(go, 0));
+let worker;
+let pending; // The portrait the worker is drawing: { name, seed, resolve, reject }.
+try {
+  const src = document.querySelector('[data-worker]')?.dataset.worker;
+  if (src && portraits.length) worker = new Worker(src, { type: 'module' });
+} catch {
+  /* no module workers: draw here */
+}
+worker?.addEventListener('message', ({ data }) => {
+  const asked = pending;
+  pending = undefined;
+  if (data.uri) asked?.resolve(data.uri);
+  else asked?.reject(new Error(`no ${asked?.name} portrait`));
+});
+// A worker that fails to load, or breaks, hands its portrait and the rest to this page.
+worker?.addEventListener('error', (e) => {
+  e.preventDefault();
+  worker?.terminate();
+  worker = undefined;
+  const asked = pending;
+  pending = undefined;
+  if (asked) drawHere(asked.name, asked.seed).then(asked.resolve, asked.reject);
+});
+
+/** Draws one portrait here, loading its style's portrait code on first use. */
+async function drawHere(name, seed) {
+  PORTRAIT[name] ??= portraitLib(name);
+  const { portraitDataUri } = await PORTRAIT[name];
+  return portraitDataUri(seed, { size: 192, animate, title: null });
+}
+
+/** Draws one portrait in the worker, or here when there's none. One is asked for at a time. */
+function draw(name, seed) {
+  if (!worker) return drawHere(name, seed);
+  return new Promise((resolve, reject) => {
+    pending = { name, seed, resolve, reject };
+    worker.postMessage({ name, seed, animate });
+  });
+}
+
+/** Draws the on-screen portraits that don't show the wanted seed yet, one at a time. */
+async function drain() {
+  if (painting) return;
+  painting = true;
+  try {
+    for (;;) {
+      const img = portraits.find((i) => onScreen.has(i) && shown.get(i) !== want());
+      if (!img || want() === undefined) return;
+      const name = img.dataset.portrait;
+      const key = want();
+      try {
+        const uri = await draw(name, wanted);
+        // A newer seed came while this one drew: draw that instead.
+        if (want() !== key) continue;
+        img.src = uri;
+        img.alt = `The ${name[0].toUpperCase()}${name.slice(1)} for this seed as a portrait`;
+        shown.set(img, key);
+      } catch {
+        // A module that fails to load leaves no broken image behind.
+        portraits.splice(portraits.indexOf(img), 1);
+        img.closest('li')?.remove();
+      }
+      await nextTask();
+    }
+  } finally {
+    painting = false;
+  }
+}
 function paint(seed) {
   clearTimeout(portraitTimer);
   portraitTimer = setTimeout(() => {
-    for (const img of portraits) {
-      const name = img.dataset.portrait;
-      PORTRAIT[name] ??= portraitLib(name);
-      PORTRAIT[name]
-        .then(({ portraitDataUri }) => {
-          img.src = portraitDataUri(seed, { size: 192, animate, title: null });
-          img.alt = `The ${name[0].toUpperCase()}${name.slice(1)} for this seed as a portrait`;
-        })
-        // A module that fails to load leaves no broken image behind.
-        .catch(() => img.closest('li')?.remove());
-    }
+    wanted = seed;
+    drain();
   }, 250);
+}
+if (portraits.length) {
+  const watch = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) onScreen[isIntersecting ? 'add' : 'delete'](target);
+      drain();
+    },
+    { rootMargin: '100px' },
+  );
+  for (const img of portraits) watch.observe(img);
 }
 
 /** Grows the seed box's row, and its portraits. */
