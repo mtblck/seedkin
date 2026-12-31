@@ -74,6 +74,9 @@ export async function bundleSite({ root, out, pages }) {
     for (const tag of html.match(/<script\b[^>]*type="module"[^>]*>/g) ?? [])
       if (!tag.match(/^<script type="module" src="\/[\w-]+\.js">$/))
         throw new Error(`write module scripts as <script type="module" src="/name.js">, not ${tag}`);
+    for (const [attr] of html.matchAll(/data-worker=\S*/g))
+      if (!attr.match(/^data-worker="\/[\w-]+\.js"/))
+        throw new Error(`write workers as data-worker="/name.js", not ${attr}`);
     const preloaded = new Set();
     const bundle = (src) => {
       const entry = bySource.get(src);
