@@ -1,4 +1,4 @@
-import type { Element, Eyes, Form, Mark, Mouth, } from './types.js';
+import type { Element, Eyes, Form, Mark, Mouth } from './types.js';
 
 /** Every list a seed picks from. Changing one changes existing Sprites. */
 export const ELEMENTS: readonly Element[] = Object.freeze(['fire', 'water', 'earth', 'wind', 'space']);
