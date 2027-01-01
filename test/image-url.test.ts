@@ -24,14 +24,14 @@ describe('playground image URL', () => {
   const states: Omit<PlaygroundState, 'seed'>[] = [
     auto,
     { ...auto, shape: 'diamond', look: 'sticker', frame: 'circle', palette: '3', grid: 'on', motion: 'on' },
-    { ...auto, palette: 'christmas', look: 'flat' },
+    { ...auto, palette: 'christmas', look: 'inked', grid: 'off' },
     { ...auto, skin: '2', element: 'water' },
   ];
   for (const [name, style] of Object.entries(API_STYLES)) {
     it(`draws the ${name} on screen`, () => {
-      for (const s of states) {
+      for (const [i, s] of states.entries()) {
         // Only the style's own options apply to it, as in its playground.
-        const state = { seed: 'a b&c', ...s } as PlaygroundState;
+        const state = { seed: ['a b&c', 'a+b%😀', '=&=', ' x '][i] ?? 'x', ...s } as PlaygroundState;
         if (name !== 'noggin') delete state.skin;
         if (name !== 'sprite') delete state.element;
         const want = style.draw(state.seed, options(state, {}, style.holidays as never));

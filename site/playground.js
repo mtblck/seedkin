@@ -212,13 +212,14 @@ export function playground(style) {
     say('Options reset to what the seed picks');
   });
 
-  async function copy(text, what) {
+  // `noun` is what the failure names mid-sentence: 'code', but 'SVG' and 'image URL' keep their capitals.
+  async function copy(text, what, noun = what.toLowerCase()) {
     try {
       await navigator.clipboard.writeText(text);
       say(`${what} copied`);
       track('copied');
     } catch {
-      say(`Couldn't copy the ${what.toLowerCase()}; select it and copy instead`);
+      say(`Couldn't copy the ${noun}; select it and copy instead`);
     }
   }
 
@@ -279,10 +280,10 @@ export function playground(style) {
     say(`Showing ${button.dataset.seed}`);
   });
   $('copy-code').addEventListener('click', () => copy(snippet(), 'Code'));
-  $('copy-svg').addEventListener('click', () => copy(drawStyle(state.seed, options()), 'SVG'));
+  $('copy-svg').addEventListener('click', () => copy(drawStyle(state.seed, options()), 'SVG', 'SVG'));
   // The API needs a seed (ADR 0017), so an empty box gets a hint rather than a URL that fails.
   $('copy-url').addEventListener('click', () =>
-    state.seed ? copy(imageUrl(state, name), 'Image URL') : say('Type a seed to get its image URL'),
+    state.seed ? copy(imageUrl(state, name), 'Image URL', 'image URL') : say('Type a seed to get its image URL'),
   );
 
   /**
