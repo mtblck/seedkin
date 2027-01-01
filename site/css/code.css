@@ -76,26 +76,3 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-
-@media (max-width: 820px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    grid-template-areas: "intro" "kin" "seed" "ctas";
-  }
-  .hero .kin {
-    margin-bottom: 28px;
-  }
-  .hero .seed {
-    margin-bottom: 24px;
-  }
-  .cols {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .gallery img {
-    transition: none;
-  }
-}

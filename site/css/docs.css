@@ -45,10 +45,6 @@
   color: var(--ink-2);
   text-decoration: none;
 }
-.docs-nav a:hover,
-.toc a:hover {
-  color: var(--ink);
-}
 .docs-nav li a[aria-current="page"] {
   color: var(--accent);
   font-weight: 600;
@@ -73,6 +69,10 @@
   font-weight: 600;
   text-decoration: none;
 }
+.docs-nav a:hover,
+.toc a:hover {
+  color: var(--ink);
+}
 .pager a:hover {
   border-color: var(--control-edge);
 }
@@ -89,11 +89,11 @@
   margin: 16px 0 0;
   font-size: 0.92rem;
 }
-.prose:focus {
-  outline: none;
-}
 .prose {
   max-width: 46em;
+}
+.prose:focus {
+  outline: none;
 }
 .prose h1 {
   font-size: clamp(2.2rem, 5vw, 3rem);
@@ -196,4 +196,25 @@
   .kin-art {
     width: 100%;
   }
+}
+
+/* The image URL docs' row of live avatars, one per style. */
+.api-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.api-demo img {
+  border-radius: 10px;
+}
+
+.portrait-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.portrait-demo img {
+  border-radius: 10px;
+  background: var(--paper-sunk);
+  image-rendering: pixelated;
 }

@@ -65,42 +65,16 @@
     padding-inline: 8px;
   }
 }
-.stage {
-  display: grid;
-  justify-items: center;
-  gap: 14px;
-}
-.big svg,
-.big img {
-  display: block;
-  width: min(240px, 60vw);
-  height: auto;
-  /* A drop shadow follows the frame, where a box shadow would stay square. */
-  filter: drop-shadow(0 10px 15px rgb(23 21 31 / 0.18));
-}
-.sizes {
-  list-style: none;
-  display: flex;
-  align-items: flex-end;
-  gap: 16px;
-  padding: 0;
-  margin: 0;
-}
-.sizes li {
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-  font: 0.75rem / 1 var(--mono);
-  color: var(--ink-2);
-}
-.sizes svg,
-.sizes img {
-  display: block;
-}
-.note {
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--ink-2);
-  max-width: 22em;
-  text-align: center;
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "intro" "kin" "seed" "ctas";
+  }
+  .hero .kin {
+    margin-bottom: 28px;
+  }
+  .hero .seed {
+    margin-bottom: 24px;
+  }
 }
