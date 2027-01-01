@@ -81,8 +81,11 @@ Matt approves releases; `.github/workflows/release.yml` publishes them (ADR 0016
    tags the merge commit `vx.y.z`, and makes the GitHub release from the CHANGELOG.
 
 Only a release PR should change `version`: any merge that does releases it.
-Pushing a tag by hand still works (`git tag vx.y.z && git push origin vx.y.z`,
-or GitHub's New release page): the workflow checks it matches `package.json`.
+Pushing a tag by hand still works on a commit that's on `main` (`git tag vx.y.z
+origin/main && git push origin vx.y.z`, or GitHub's New release page targeting
+`main`): the workflow checks the commit is on `main`, the tag matches
+`package.json` and the CHANGELOG has that version's section. The `publish` job
+runs in the `release` environment, which npm's trusted publisher names too.
 
 The very first version has to be published by hand (`npm publish --access public`
 from a clean checkout of the tag), because npm only offers trusted publishing

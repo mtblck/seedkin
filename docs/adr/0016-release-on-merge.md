@@ -4,7 +4,7 @@ public: false
 
 # 0016: Merging a release PR tags and publishes it
 
-- **Status:** Accepted; amended 2027-01-01 ([#155](https://github.com/mtblck/seedkin/pull/155))
+- **Status:** Accepted; amended 2027-01-01 ([#155](https://github.com/mtblck/seedkin/pull/155), and the release environment below)
 - **Date:** 2026-10-31
 - **PR:** [#90](https://github.com/mtblck/seedkin/pull/90)
 
@@ -42,3 +42,7 @@ Since 2027-01-01 the workflow has two jobs: `check` runs lint, typecheck, tests 
 and packs the tarball with read-only permissions, and `publish`, which alone holds the OIDC
 token and write access, publishes that tarball with `--ignore-scripts`, tags and releases. So
 code run by the checks (the repo's or a dependency's) never runs beside the publish token.
+
+Also since 2027-01-01, a hand-pushed tag releases only a commit that is on `main` and has its
+CHANGELOG section, and `publish` runs in a `release` environment limited to `main` and `v*` tags,
+which npm's trusted publisher names. So only what reached `main` can be published.
