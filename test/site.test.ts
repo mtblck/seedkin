@@ -105,20 +105,22 @@ describe('playground holiday palettes', () => {
 });
 
 describe('hosting:check', () => {
-  const check = (dir: string) => spawnSync(process.execPath, ['scripts/check-hosting.mjs', dir], { encoding: 'utf8' });
+  const check = (dir: string, ...flags: string[]) =>
+    spawnSync(process.execPath, ['scripts/check-hosting.mjs', dir, ...flags], { encoding: 'utf8' });
 
   it('passes on the repo', () => {
     expect(check('.').status).toBe(0);
   });
 
-  it('fails on inline scripts, handlers, style attributes, unsafe-inline, a missing events rewrite or asset cache', () => {
-    const result = check('test/fixtures/bad-hosting');
+  it('fails on inline scripts, handlers, style attributes (built pages too), unsafe-inline, a missing events rewrite or asset cache', () => {
+    const result = check('test/fixtures/bad-hosting', '--built');
     expect(result.status).toBe(1);
     for (const problem of [
       'unsafe-inline',
       'inline script',
       'inline event handler',
       'style attribute in site/app.js',
+      'style attribute in dist-site/built/index.html',
       'rewrite /_mb/events',
       'cache /assets/',
     ]) {

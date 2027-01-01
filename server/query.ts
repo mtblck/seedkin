@@ -1,5 +1,9 @@
 // Reads an avatar URL's query string into renderer options. Kept apart from any runtime's
 // Request or URLSearchParams, so the API's rules are plain functions that tests call directly.
+import { DETAILS, SHAPES } from '../src/core/options.js';
+import { FRAMES } from '../src/core/render/frame.js';
+import { LOOKS } from '../src/core/render/look.js';
+import { NOT_XML } from '../src/core/render/svg.js';
 
 /** A request the API turns away, with the status and the reason it sends back. */
 export class BadRequest extends Error {
@@ -76,9 +80,22 @@ export interface StyleRules {
   ints?: readonly string[];
 }
 
-// Options every style takes. Names the renderer checks itself (shape, frame, look, detail)
-// pass through as strings; a bad one comes back from it as a RangeError.
-const STRINGS = new Set(['shape', 'frame', 'look', 'detail']);
+// Options every style takes that pick from a list, checked here so a refusal names the choices.
+// The style's own strings (Sprite's element) pass through; a bad one comes back from its renderer
+// as a RangeError.
+const CHOICES: ReadonlyMap<string, readonly string[]> = new Map<string, readonly string[]>([
+  ['shape', SHAPES],
+  ['frame', FRAMES],
+  ['look', LOOKS],
+  ['detail', DETAILS],
+]);
+const COMMON = ['seed', 'size', 'background', 'animate', 'grid', 'title', 'palette', ...CHOICES.keys()];
+
+const choice = (name: string, value: string): string => {
+  const list = CHOICES.get(name) ?? [];
+  if (!list.includes(value)) throw new BadRequest(`${name} must be one of ${list.join(', ')}`);
+  return value;
+};
 
 /**
  * Turns a query into a seed and renderer options. Unknown names are refused rather than
@@ -102,11 +119,14 @@ export function readOptions(params: Map<string, string>, rules: StyleRules): [st
     else if (name === 'title') opts.title = title(value);
     else if (name === 'palette') opts.palette = palette(value, rules);
     else if (rules.ints?.includes(name)) opts[name] = int(name, value, 0, 99);
-    else if (STRINGS.has(name) || rules.strings?.includes(name)) opts[name] = value;
-    else throw new BadRequest(`unknown option ${name}`);
+    else if (CHOICES.has(name)) opts[name] = choice(name, value);
+    else if (rules.strings?.includes(name)) opts[name] = value;
+    else throw new BadRequest(`unknown option ${name}; this style takes ${known(rules).join(', ')}`);
   }
   return [seed, opts];
 }
+
+const known = (rules: StyleRules): string[] => [...COMMON, ...(rules.ints ?? []), ...(rules.strings ?? [])];
 
 const palette = (value: string, rules: StyleRules): number | object => {
   if (/^\d+$/.test(value)) return int('palette', value, 0, 999);
@@ -119,5 +139,7 @@ const palette = (value: string, rules: StyleRules): number | object => {
 const title = (value: string): string | null => {
   // biome-ignore lint/suspicious/noControlCharactersInRegex: matching them is the point
   if (/[\u0000-\u001f\u007f]/.test(value)) throw new BadRequest('title must not contain control characters');
+  // The renderer would draw these as U+FFFD; a URL that asks for one is more likely a mistake.
+  if (value.search(NOT_XML) !== -1) throw new BadRequest("title has a character SVG can't hold");
   return value === '' ? null : value;
 };

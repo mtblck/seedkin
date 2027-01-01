@@ -201,6 +201,10 @@ traits(user.id); // { head: &#39;tv&#39;, eyes: &#39;visor&#39;, mouth: &#39;gri
 <td>What a cell is part of: <code>Empty</code> (0), <code>Body</code> (1), <code>Screen</code> (2), <code>Glow</code> (3), <code>Accent</code> (4), <code>Shade</code> (5). Each maps to the palette colour of the same name. Without a screen (<code>traits.hasScreen</code> false), paint <code>Glow</code> cells in the screen colour, as <code>botling</code> does.</td>
 </tr>
 <tr>
+<td><code>HEADS</code>, <code>EYES</code>, <code>MOUTHS</code>, <code>TOPS</code>, <code>SIDES</code>, <code>PATTERNS</code>, <code>QUIRKS</code>, <code>ACCESSORIES</code></td>
+<td>The parts lists, each in the order seeds pick from (so a seed&#39;s <code>traits</code> are always one of their entries). <code>PATTERNS</code> are the head markings; <code>&#39;none&#39;</code> starts the lists of parts a robot can go without.</td>
+</tr>
+<tr>
 <td><code>GRID_SIZE</code>, <code>SMALL_GRID_SIZE</code>, <code>CENTER</code></td>
 <td>15, 9, and the detailed grid&#39;s centre column (7).</td>
 </tr>

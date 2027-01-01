@@ -10,6 +10,7 @@ any change to the avatar a seed draws is a major version.
 ### Changed
 
 - The npm description now matches the README's tagline: "Seeded pixel avatars, drawn as SVG: robots, animals, people, monsters and elemental spirits." It still said "robots first".
+- A `title` that isn't a string or `null` now throws a `RangeError` naming the style, as other bad options do, instead of a `TypeError`. A character in the title that SVG can't hold (most control characters, U+FFFE, U+FFFF or half of an emoji, as cutting a name short can leave) is drawn as U+FFFD, as a browser shows it inline, so the SVG also works as an image or data URI. Other titles are unchanged.
 - Sprite portraits draw about three times faster (an animated one in about 18ms instead of 60ms on a laptop). They look exactly the same.
 
 ### Site
@@ -26,6 +27,11 @@ any change to the avatar a seed draws is a major version.
 - No page scrolls sideways on a phone any more. Long code and image URLs wrap, the About comparison is one card per feature, and the docs tables stack into one block per row with each value named. The header also fits between 640 and 700px wide.
 - Pages load less JavaScript: each page's scripts are bundled and minified, so the home page fetches about 41 KB (gzipped) in 22 files instead of 90 KB in 96, and a style's playground loads only that style (24 to 27 KB, was about 100 KB). The bundles have hashed names and are cached for a year.
 - A playground or home page link with a seed longer than 200 characters now opens with the seed cut to 200, as the seed box and the image URLs already limit it, instead of loading it whole.
+- The image URLs' refusals now name what's accepted: a bad `shape`, `look`, `frame` or `detail` lists the choices, and an unknown option lists the options that style takes. A title with a character SVG can't hold is refused with a 400 instead of drawing a broken image.
+- Vercel Web Analytics now gets only the page's address, without the query, and pages send only `https://seedkin.dev` as the referrer, also to each other, so a hand-made link with a seed in the query doesn't send it. The privacy page says so, and that Vercel's CDN keeps each image URL, seed included, for up to a year.
+- The theme button is named for what it does ("Switch to light theme" in the dark theme), so screen readers hear which theme is on. A code block whose Copy fails says so to screen readers too.
+- The Botling docs list the parts lists (`HEADS`, `EYES` and the rest) that the other styles' pages point to.
+- The site's font package is 6.0 (the same Silkscreen letters, packed a little smaller).
 - Typing a seed on the home page no longer freezes the page while the portraits redraw. They're drawn off the main thread, one at a time, on-screen ones first, and a newer seed replaces an older one that hasn't finished. (A browser that can't start the worker draws them on the page, one per task, and only those on screen.) On a slow phone the longest pause while typing was about 700ms and is now about 110ms.
 
 ## [2.7.2] - 2026-11-28
@@ -150,6 +156,8 @@ any change to the avatar a seed draws is a major version.
 
 ## [2.2.0] - 2026-10-31
 
+Tagged but never published to npm: its changes first reached npm in 2.3.0.
+
 ### Added
 
 - `seedkin/beastie`, the Beasties: seeded monster avatars (blobs, ghosts, boxes, tall and wide bodies with one to three eyes, eyes on stalks, fangs, horns, antennae, arms and wings) in eight hides, with `beastie()`, `beastieDataUri()` and the same options as `snoot()`. Below 40px it draws a simpler 9x9 Beastie from the same traits. Beastie is a Preview style: the Beastie a seed draws can change in a minor version until it's marked stable (ADR 0009). Botling and Snoot are unchanged.
@@ -165,6 +173,8 @@ any change to the avatar a seed draws is a major version.
 - Beastie and Noggin get playgrounds at `/styles/beastie/` and `/styles/noggin/` (Noggin with a skin tone picker), and the landing and Styles pages draw both from the package. No lab styles are left on the site.
 
 ## [2.1.0] - 2026-10-31
+
+Never tagged or published to npm: its changes first reached npm in 2.3.0.
 
 ### Added
 
@@ -265,8 +275,8 @@ The playground site (`site/`, not part of the npm package) lets you try seeds, s
 [2.4.1]: https://github.com/mtblck/seedkin/compare/v2.4.0...v2.4.1
 [2.4.0]: https://github.com/mtblck/seedkin/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/mtblck/seedkin/compare/v2.2.0...v2.3.0
-[2.2.0]: https://github.com/mtblck/seedkin/compare/v2.1.0...v2.2.0
-[2.1.0]: https://github.com/mtblck/seedkin/compare/v2.0.0...v2.1.0
+[2.2.0]: https://github.com/mtblck/seedkin/compare/v2.0.0...v2.2.0
+[2.1.0]: https://github.com/mtblck/seedkin/compare/v2.0.0...v2.2.0
 [2.0.0]: https://github.com/mtblck/seedkin/compare/v1.2.0...v2.0.0
 [1.2.0]: https://github.com/mtblck/seedkin/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/mtblck/seedkin/compare/v1.0.0...v1.1.0

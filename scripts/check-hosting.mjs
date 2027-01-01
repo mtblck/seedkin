@@ -3,8 +3,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-// The repo root to check; a test passes a fixture directory here.
-const root = path.resolve(process.argv[2] ?? '.');
+// The repo root to check; a test passes a fixture directory here. With --built it also reads
+// the pages in dist-site/, which CI asks for after building them.
+const args = process.argv.slice(2);
+const built = args.includes('--built');
+const root = path.resolve(args.find((a) => a !== '--built') ?? '.');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 
 const fail = (msg) => {
@@ -41,11 +44,18 @@ const assets = config.headers?.find((h) => h.source === '/assets/(.*)')?.headers
 if (assets.find((h) => h.key === 'Cache-Control')?.value !== 'public, max-age=31536000, immutable')
   fail('vercel.json must cache /assets/(.*) with Cache-Control: public, max-age=31536000, immutable');
 
-// Every page and partial under site/.
-const htmlFiles = fs
-  .readdirSync(path.join(root, 'site'), { recursive: true })
-  .filter((f) => f.endsWith('.html'))
-  .map((f) => `site/${f.split(path.sep).join('/')}`);
+// Every page and partial under site/, and with --built the built pages in dist-site/, since
+// scripts/site.mjs and tipjar add markup the sources don't have.
+const pagesIn = (dir) =>
+  fs.existsSync(path.join(root, dir))
+    ? fs
+        .readdirSync(path.join(root, dir), { recursive: true })
+        .filter((f) => f.endsWith('.html'))
+        .map((f) => `${dir}/${f.split(path.sep).join('/')}`)
+    : [];
+if (built && !fs.existsSync(path.join(root, 'dist-site')))
+  fail('--built, but there is no dist-site/ (run npm run site)');
+const htmlFiles = [...pagesIn('site'), ...(built ? pagesIn('dist-site') : [])];
 for (const file of htmlFiles) {
   const html = read(file);
   // JSON-LD is data the browser never runs, so the CSP doesn't apply to it.

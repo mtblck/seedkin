@@ -3,9 +3,19 @@
 import '/code.js';
 import '/search.js';
 
-document.querySelector('.theme').addEventListener('click', () => {
+// The button is named for what it does, as its icon shows (a sun in the dark theme), so screen
+// readers hear which theme is on.
+const theme = document.querySelector('.theme');
+const showTheme = () =>
+  theme.setAttribute(
+    'aria-label',
+    document.documentElement.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+  );
+showTheme();
+theme.addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
+  showTheme();
   try {
     localStorage.setItem('seedkin-theme', next);
   } catch {

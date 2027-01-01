@@ -68,6 +68,8 @@ describe.each(Object.entries(STYLES))('%s portraits', (name, style) => {
     expect(style.duet('a', 'b')).toMatch(/aria-label="[A-Z][a-z]+ portraits"/);
     expect(style.portrait('a', { title: 'Ada & "Bo"' })).toContain('aria-label="Ada &#38; &#34;Bo&#34;"');
     expect(style.portrait('a', { title: null })).toContain('aria-hidden="true"');
+    expect(style.portrait('a', { title: 'a\ud83db' })).toContain('aria-label="a\ufffdb"');
+    expect(() => style.portrait('a', { title: 7 as unknown as string })).toThrow(RangeError);
   });
 
   it('moves only when asked, and holds still for reduced motion', () => {

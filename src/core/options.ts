@@ -44,7 +44,8 @@ export interface Settled {
 
 /** Below this size the 15x15 avatar reads as noise, so `'auto'` draws the small one without its grid. */
 export const AUTO_FULL_MIN_SIZE = 40;
-const DETAILS: readonly Detail[] = ['auto', 'full', 'small'];
+/** Every `detail` a caller can ask for. */
+export const DETAILS: readonly Detail[] = Object.freeze(['auto', 'full', 'small']);
 
 /**
  * Checks the shared options, throwing a `RangeError` named for the style
@@ -69,9 +70,23 @@ export function settle(style: string, opts: CommonOptions): Settled {
   const look = opts.look ?? 'gapped';
   if (!LOOKS.includes(look)) throw new RangeError(`${style}: unknown look "${String(look)}"`);
   const showGrid = !isSmall && look === 'gapped' && (auto ? size >= AUTO_FULL_MIN_SIZE : opts.showGrid === true);
+  checkTitle(style, opts.title);
   const frame = opts.frame ?? 'square';
   if (!FRAMES.includes(frame)) throw new RangeError(`${style}: unknown frame "${String(frame)}"`);
   return { size, isSmall, showGrid, frame, look, animate: opts.animate === true };
+}
+
+/**
+ * Checks a `title` option: a string, `null` or left out. Anything else would throw a
+ * TypeError from deep inside the renderer.
+ *
+ * @param style - The style's name, for error messages
+ * @param title - The option's value
+ */
+export function checkTitle(style: string, title: unknown): void {
+  if (title !== undefined && title !== null && typeof title !== 'string') {
+    throw new RangeError(`${style}: title must be a string or null`);
+  }
 }
 
 const HEX = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;

@@ -28,17 +28,21 @@ function addCopy(pre) {
   let timer;
   btn.addEventListener('click', async () => {
     clearTimeout(timer);
+    let said;
     try {
       await navigator.clipboard.writeText(pre.textContent.trimEnd());
       btn.textContent = 'Copied';
-      status.textContent = 'Code copied';
+      said = 'Code copied';
       track('copied');
     } catch {
       btn.textContent = 'Select and copy';
+      said = "Couldn't copy. Select the code and copy it.";
     }
+    status.textContent = said;
     timer = setTimeout(() => {
       btn.textContent = 'Copy';
-      if (status.textContent === 'Code copied') status.textContent = '';
+      // The status line is shared by every block: clear only what this click said.
+      if (status.textContent === said) status.textContent = '';
     }, 1600);
   });
   box.append(btn);

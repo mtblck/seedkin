@@ -1,3 +1,4 @@
+import { checkTitle } from '../options.js';
 import type { Holiday } from '../types.js';
 import { HOLIDAYS } from './scene.js';
 
@@ -58,9 +59,7 @@ export function settlePortrait(style: string, opts: PortraitOptions, title: stri
   if (opts.palette !== undefined && typeof opts.palette !== 'number') {
     throw new RangeError(`${style}: a portrait's palette must be an index into PALETTES`);
   }
-  if (opts.title !== undefined && opts.title !== null && typeof opts.title !== 'string') {
-    throw new RangeError(`${style}: title must be a string or null`);
-  }
+  checkTitle(style, opts.title);
   return {
     px: size / 64,
     animate: opts.animate === true,

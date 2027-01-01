@@ -79,7 +79,7 @@ describe('analytics URL strip', () => {
     return { vaq: window.vaq ?? [], scripts };
   };
 
-  it('cuts the hash, and the seed in it, off every page view it sends', () => {
+  it('cuts the query and hash, and any seed in them, off every page view it sends', () => {
     const { vaq, scripts } = load('seedkin.dev');
     expect(scripts).toEqual(['/_vercel/insights/script.js']);
     const [name, beforeSend] = vaq[0] as [string, (e: { url: string }) => { url: string }];
@@ -88,7 +88,10 @@ describe('analytics URL strip', () => {
     const sent = beforeSend({ url });
     expect(sent.url).toBe('https://seedkin.dev/styles/botling/');
     expect(JSON.stringify(sent)).not.toContain('my-secret-name');
-    expect(beforeSend({ url: 'https://seedkin.dev/docs/?q=1' }).url).toBe('https://seedkin.dev/docs/?q=1');
+    // A hand-made link can carry a seed in the query too, so that goes as well.
+    expect(beforeSend({ url: 'https://seedkin.dev/styles/botling/?seed=my-secret-name#x' }).url).toBe(
+      'https://seedkin.dev/styles/botling/',
+    );
   });
 
   it('sends nothing on localhost or from a browser that opted out', () => {

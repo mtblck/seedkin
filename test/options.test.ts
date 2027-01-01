@@ -20,6 +20,17 @@ describe('shared option checks', () => {
         );
     });
 
+    it(`${name} refuses a title that isn't a string with a RangeError`, () => {
+      for (const title of [42, {}, ['a']]) expect(() => draw('x', { title })).toThrow(RangeError);
+    });
+
+    it(`${name} draws a title XML can't hold with U+FFFD in its place`, () => {
+      for (const title of ['a\u0001b', 'a\ufffeb', 'a\ud800b', 'a\udc00b']) {
+        expect(draw('x', { title })).toContain('aria-label="a\ufffdb"');
+      }
+      expect(draw('x', { title: 'Ada 🙂\ttab' })).toContain('aria-label="Ada 🙂\ttab"');
+    });
+
     it(`${name} exports the shared SHAPES, in order`, () => {
       expect(style.SHAPES).toBe(SHAPES);
       expect(SHAPES).toEqual(['square', 'circle', 'triangle', 'diamond']);

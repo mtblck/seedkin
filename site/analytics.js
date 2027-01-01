@@ -13,11 +13,12 @@
   } catch {
     // Storage blocked: carry on, as peepless does.
   }
-  // The insights script reports the full URL, hash and all. Seeds live in the hash, so cut
-  // it off before anything is sent. This is the queue @vercel/analytics' inject() uses.
+  // The insights script reports the full URL, query and hash and all. Seeds live in the hash,
+  // and a hand-made link can carry one in the query, so send only the page's address.
+  // This is the queue @vercel/analytics' inject() uses.
   window.vaq = window.vaq || [];
   window.va = window.va || ((...args) => window.vaq.push(args));
-  window.va('beforeSend', (event) => ({ ...event, url: event.url.split('#')[0] }));
+  window.va('beforeSend', (event) => ({ ...event, url: event.url.split(/[?#]/)[0] }));
   var s = document.createElement('script');
   s.defer = true;
   s.src = '/_vercel/insights/script.js';
