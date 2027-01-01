@@ -81,12 +81,19 @@ Matt approves releases; `.github/workflows/release.yml` publishes them (ADR 0016
    tags the merge commit `vx.y.z`, and makes the GitHub release from the CHANGELOG.
 
 Only a release PR should change `version`: any merge that does releases it.
-Pushing a tag by hand still works (`git tag vx.y.z && git push origin vx.y.z`,
-or GitHub's New release page): the workflow checks it matches `package.json`.
+Pushing a tag releases nothing. To release by hand, for example to finish a
+release whose run failed (after fixing the workflow on `main`; a re-run uses
+the old commit's workflow), use Actions -> Release -> Run workflow on `main`: it
+releases `main`'s `package.json` version if that version isn't tagged on another
+commit and the CHANGELOG's `[Unreleased]` section is empty (nothing else merged
+since), and tags `main`'s head. Releases run only on `main`: the `publish` job is in
+the `release` environment, which allows only `main`, and npm's trusted
+publisher names that environment.
 
 The very first version has to be published by hand (`npm publish --access public`
 from a clean checkout of the tag), because npm only offers trusted publishing
 for a package that exists. Then set it up under the package's Settings ->
-Trusted publishers (GitHub Actions, `mtblck/seedkin`, `release.yml`). The
-workflow skips the publish for a version that's already on npm, so tagging
-that first version still makes its GitHub release.
+Trusted publishers (GitHub Actions, `mtblck/seedkin`, `release.yml`,
+environment `release`). The
+workflow skips the publish for a version that's already on npm, so running
+it by hand then still tags that first version and makes its GitHub release.
