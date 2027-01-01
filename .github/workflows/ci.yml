@@ -49,9 +49,10 @@ jobs:
           fi
       - run: npm run typecheck
       - run: npm run build --if-present
-      # The playground: the site build, then the CSP and headers guard, which also reads the built pages.
-      - run: npm run site --if-present
+      # The playground: CSP and headers guard, then the site build, then the guard on the built pages.
       - run: npm run hosting:check --if-present
+      - run: npm run site --if-present
+      - run: npm run hosting:check -- --built
       # Report only: whole-repo and changed-line coverage in the job summary, plus
       # coverage/diff-coverage.json for the Proofmark review. Fails only below the
       # COVERAGE_MIN / DIFF_COVERAGE_MIN repository variables, when a repo sets them.

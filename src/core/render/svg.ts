@@ -17,8 +17,20 @@ export interface Picture {
   title: string | null;
 }
 
-/** Escapes text for an XML attribute or text node. */
-export const escapeXml = (s: string): string => s.replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
+/**
+ * Characters XML can't hold: most C0 controls, U+FFFE, U+FFFF and unpaired surrogates
+ * (such as half an emoji left by cutting a name short).
+ */
+export const NOT_XML =
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: matching them is the point
+  /[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]|[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g;
+
+/**
+ * Escapes text for an XML attribute or text node. A character XML can't hold becomes U+FFFD,
+ * as an HTML parser would show it, so the SVG parses as an image too.
+ */
+export const escapeXml = (s: string): string =>
+  s.replace(NOT_XML, '\ufffd').replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
 
 /**
  * Maps each role to its palette colour.

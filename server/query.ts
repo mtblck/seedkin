@@ -3,6 +3,7 @@
 import { DETAILS, SHAPES } from '../src/core/options.js';
 import { FRAMES } from '../src/core/render/frame.js';
 import { LOOKS } from '../src/core/render/look.js';
+import { NOT_XML } from '../src/core/render/svg.js';
 
 /** A request the API turns away, with the status and the reason it sends back. */
 export class BadRequest extends Error {
@@ -138,5 +139,7 @@ const palette = (value: string, rules: StyleRules): number | object => {
 const title = (value: string): string | null => {
   // biome-ignore lint/suspicious/noControlCharactersInRegex: matching them is the point
   if (/[\u0000-\u001f\u007f]/.test(value)) throw new BadRequest('title must not contain control characters');
+  // The renderer would draw these as U+FFFD; a URL that asks for one is more likely a mistake.
+  if (value.search(NOT_XML) !== -1) throw new BadRequest("title has a character SVG can't hold");
   return value === '' ? null : value;
 };

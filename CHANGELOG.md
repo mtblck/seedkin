@@ -10,7 +10,7 @@ any change to the avatar a seed draws is a major version.
 ### Changed
 
 - The npm description now matches the README's tagline: "Seeded pixel avatars, drawn as SVG: robots, animals, people, monsters and elemental spirits." It still said "robots first".
-- A `title` that isn't a string or `null`, or that holds a character SVG can't contain (most control characters, U+FFFE, U+FFFF or half of an emoji), now throws a `RangeError` naming the style, as other bad options do. Before, a non-string threw a `TypeError` and the others gave an SVG that wouldn't parse. Every title that drew before draws the same.
+- A `title` that isn't a string or `null` now throws a `RangeError` naming the style, as other bad options do, instead of a `TypeError`. A character in the title that SVG can't hold (most control characters, U+FFFE, U+FFFF or half of an emoji, as cutting a name short can leave) is drawn as U+FFFD, as a browser shows it inline, so the SVG also works as an image or data URI. Other titles are unchanged.
 - Sprite portraits draw about three times faster (an animated one in about 18ms instead of 60ms on a laptop). They look exactly the same.
 
 ### Site
@@ -28,8 +28,8 @@ any change to the avatar a seed draws is a major version.
 - Pages load less JavaScript: each page's scripts are bundled and minified, so the home page fetches about 41 KB (gzipped) in 22 files instead of 90 KB in 96, and a style's playground loads only that style (24 to 27 KB, was about 100 KB). The bundles have hashed names and are cached for a year.
 - A playground or home page link with a seed longer than 200 characters now opens with the seed cut to 200, as the seed box and the image URLs already limit it, instead of loading it whole.
 - The image URLs' refusals now name what's accepted: a bad `shape`, `look`, `frame` or `detail` lists the choices, and an unknown option lists the options that style takes. A title with a character SVG can't hold is refused with a 400 instead of drawing a broken image.
-- Vercel Web Analytics now gets only the page's address, without the query, so a hand-made link with a seed in the query doesn't send it. The privacy page says so, and that Vercel's CDN keeps each image URL, seed included, for up to a year.
-- The theme button is named "Dark theme" and tells screen readers whether it's on. A code block whose Copy fails says so to screen readers too.
+- Vercel Web Analytics now gets only the page's address, without the query, and pages send only `https://seedkin.dev` as the referrer, also to each other, so a hand-made link with a seed in the query doesn't send it. The privacy page says so, and that Vercel's CDN keeps each image URL, seed included, for up to a year.
+- The theme button is named for what it does ("Switch to light theme" in the dark theme), so screen readers hear which theme is on. A code block whose Copy fails says so to screen readers too.
 - The Botling docs list the parts lists (`HEADS`, `EYES` and the rest) that the other styles' pages point to.
 - The site's font package is 6.0 (the same Silkscreen letters, packed a little smaller).
 - Typing a seed on the home page no longer freezes the page while the portraits redraw. They're drawn off the main thread, one at a time, on-screen ones first, and a newer seed replaces an older one that hasn't finished. (A browser that can't start the worker draws them on the page, one per task, and only those on screen.) On a slow phone the longest pause while typing was about 700ms and is now about 110ms.

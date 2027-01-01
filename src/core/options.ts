@@ -76,22 +76,17 @@ export function settle(style: string, opts: CommonOptions): Settled {
   return { size, isSmall, showGrid, frame, look, animate: opts.animate === true };
 }
 
-// Characters XML can't hold: most C0 controls, U+FFFE, U+FFFF and unpaired surrogates.
-const NOT_XML =
-  // biome-ignore lint/suspicious/noControlCharactersInRegex: matching them is the point
-  /[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]|[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/;
-
 /**
- * Checks a `title` option: a string XML can hold, `null` or left out. Anything else would
- * throw a TypeError or make an SVG that doesn't parse.
+ * Checks a `title` option: a string, `null` or left out. Anything else would throw a
+ * TypeError from deep inside the renderer.
  *
  * @param style - The style's name, for error messages
  * @param title - The option's value
  */
 export function checkTitle(style: string, title: unknown): void {
-  if (title === undefined || title === null) return;
-  if (typeof title !== 'string') throw new RangeError(`${style}: title must be a string or null`);
-  if (NOT_XML.test(title)) throw new RangeError(`${style}: title has a character SVG can't hold`);
+  if (title !== undefined && title !== null && typeof title !== 'string') {
+    throw new RangeError(`${style}: title must be a string or null`);
+  }
 }
 
 const HEX = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
