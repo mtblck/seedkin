@@ -7,6 +7,8 @@ any change to the avatar a seed draws is a major version.
 
 ## [Unreleased]
 
+## [2.7.3] - 2027-01-01
+
 ### Changed
 
 - The npm description now matches the README's tagline: "Seeded pixel avatars, drawn as SVG: robots, animals, people, monsters and elemental spirits." It still said "robots first".
@@ -266,7 +268,8 @@ First release.
 
 The playground site (`site/`, not part of the npm package) lets you try seeds, shapes and palettes and copy the code.
 
-[Unreleased]: https://github.com/mtblck/seedkin/compare/v2.7.2...HEAD
+[Unreleased]: https://github.com/mtblck/seedkin/compare/v2.7.3...HEAD
+[2.7.3]: https://github.com/mtblck/seedkin/compare/v2.7.2...v2.7.3
 [2.7.2]: https://github.com/mtblck/seedkin/compare/v2.7.1...v2.7.2
 [2.7.1]: https://github.com/mtblck/seedkin/compare/v2.7.0...v2.7.1
 [2.7.0]: https://github.com/mtblck/seedkin/compare/v2.6.1...v2.7.0
