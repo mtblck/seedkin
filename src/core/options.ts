@@ -102,7 +102,10 @@ export function checkPalette(style: string, custom: object | null): Palette {
   return checked;
 }
 
-/** The cell shapes every style draws, in the order a seed picks from (part of ADR 0001's promise). */
+/**
+ * Every cell shape a caller can ask for. Botling and Beastie seeds pick from it by index, so its
+ * order and length are part of ADR 0001's promise.
+ */
 export const SHAPES: readonly Shape[] = Object.freeze(['square', 'circle', 'triangle', 'diamond']);
 
 /**

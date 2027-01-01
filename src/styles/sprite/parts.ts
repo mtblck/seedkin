@@ -22,6 +22,5 @@ export const EYES: readonly Eyes[] = Object.freeze([
 ]);
 export const MOUTHS: readonly Mouth[] = Object.freeze(['none', 'dot', 'smile', 'grin', 'open', 'smirk', 'oh']);
 export const MARKS: readonly Mark[] = Object.freeze(['none', 'dot', 'bar', 'chevron', 'plus', 'twin']);
-/** Every cell shape. Sprites are drawn in squares unless asked otherwise. */
-/** The cell shapes, shared by every style (src/core/options.ts). */
+/** Every cell shape a caller can ask for, shared by every style (src/core/options.ts). Sprites are drawn in squares unless asked otherwise. */
 export { SHAPES } from '../../core/options.js';

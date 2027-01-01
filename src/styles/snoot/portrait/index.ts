@@ -1,4 +1,3 @@
-import { toDataUri } from '../../../core/options.js';
 /**
  * seedkin/snoot/portrait: the Snoots as 64x64 game-style portraits, the
  * same Snoot a seed draws as an avatar, drawn fuller in a seeded scene.
@@ -6,6 +5,7 @@ import { toDataUri } from '../../../core/options.js';
  *
  * @packageDocumentation
  */
+import { toDataUri } from '../../../core/options.js';
 import {
   and,
   type Colours,

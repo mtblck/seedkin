@@ -42,6 +42,20 @@ describe('playground option panels', () => {
     expect(card?.body).toContain('<i class="sw" aria-hidden="true"><b data-c="#000"></b><b data-c="#fff"></b></i>');
   });
 
+  it('puts everyday and holiday palettes in one card, titled by the first', () => {
+    const holidays: PanelGroup = {
+      name: 'palette',
+      legend: 'Holidays',
+      choices: [['halloween', 'Halloween', ['#f80']]],
+    };
+    const { options, card } = panelHtml([shared.look, palette, holidays], swatchOf);
+    expect(options).not.toContain('Holidays');
+    expect(card?.heading).toBe('Palette');
+    expect(card?.body).toContain('<legend class="sr-only">Palette</legend>');
+    expect(card?.body).toContain('<legend>Holidays</legend>');
+    expect(card?.body.indexOf('Palette')).toBeLessThan(card?.body.indexOf('Holidays') ?? -1);
+  });
+
   it('folds a sectioned group away, naming the pick in its heading', () => {
     const many: PanelGroup = {
       ...palette,

@@ -1,4 +1,3 @@
-import { toDataUri } from '../../../core/options.js';
 /**
  * seedkin/sprite/portrait: the Sprites as 64x64 game-style portraits, the
  * same Sprite a seed draws as an avatar, drawn fuller in a seeded scene.
@@ -6,6 +5,7 @@ import { toDataUri } from '../../../core/options.js';
  *
  * @packageDocumentation
  */
+import { toDataUri } from '../../../core/options.js';
 import { type Colours, mix } from '../../../core/portrait/canvas.js';
 import { duetOf, type Figure, portraitOf } from '../../../core/portrait/compose.js';
 import { motion } from '../../../core/portrait/motion.js';

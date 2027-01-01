@@ -6,6 +6,5 @@ export const EYES: readonly Eyes[] = Object.freeze(['one', 'two', 'three', 'stal
 export const MOUTHS: readonly Mouth[] = Object.freeze(['fangs', 'toothy', 'grin', 'o', 'tongue']);
 export const TOPS: readonly Top[] = Object.freeze(['none', 'horns', 'antennae', 'spikes', 'tuft']);
 export const SIDES: readonly Sides[] = Object.freeze(['none', 'arms', 'wings']);
-/** Every cell shape; a seed picks any of them. */
-/** The cell shapes, shared by every style (src/core/options.ts). */
+/** Every cell shape a caller can ask for, shared by every style (src/core/options.ts). */
 export { SHAPES } from '../../core/options.js';

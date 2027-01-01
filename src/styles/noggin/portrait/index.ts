@@ -1,4 +1,3 @@
-import { toDataUri } from '../../../core/options.js';
 /**
  * seedkin/noggin/portrait: the Noggins as 64x64 game-style portraits, the
  * same Noggin a seed draws as an avatar, drawn fuller in a seeded scene.
@@ -6,6 +5,7 @@ import { toDataUri } from '../../../core/options.js';
  *
  * @packageDocumentation
  */
+import { toDataUri } from '../../../core/options.js';
 import { type Colours, createPix, ink, mix, shadeRuns } from '../../../core/portrait/canvas.js';
 import { duetOf, type Figure, portraitOf } from '../../../core/portrait/compose.js';
 import { motion } from '../../../core/portrait/motion.js';

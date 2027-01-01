@@ -35,7 +35,7 @@ export const MOUTHS: readonly Mouth[] = Object.freeze([
 ]);
 export const TOPS: readonly Top[] = Object.freeze(['none', 'antenna', 'twin', 'horns', 'fin', 'bolt', 'dish']);
 export const SIDES: readonly Sides[] = Object.freeze(['none', 'bolts', 'ears', 'handles']);
-/** The cell shapes, shared by every style (src/core/options.ts). */
+/** Every cell shape a caller can ask for, shared by every style (src/core/options.ts). */
 export { SHAPES } from '../../core/options.js';
 // 'none' comes first in these three: a seed draws it unless a roll says
 // otherwise, then picks from the rest (see maybePick).
