@@ -5,6 +5,7 @@
  *
  * @packageDocumentation
  */
+import { toDataUri } from '../../../core/options.js';
 import {
   type Colours,
   createPix,
@@ -134,7 +135,7 @@ export function portrait(seed: string, opts: PortraitOptions = {}): string {
  * @returns A `data:image/svg+xml` URI
  */
 export function portraitDataUri(seed: string, opts: PortraitOptions = {}): string {
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(portrait(seed, opts))}`;
+  return toDataUri(portrait(seed, opts));
 }
 
 /**

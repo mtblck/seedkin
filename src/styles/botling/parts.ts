@@ -1,4 +1,4 @@
-import type { Accessory, Eyes, Head, Mouth, Pattern, Quirk, Shape, Sides, Top } from './types.js';
+import type { Accessory, Eyes, Head, Mouth, Pattern, Quirk, Sides, Top } from './types.js';
 
 // A seed picks by index over each list's length, so any change to these lists
 // (even appending) changes existing robots and is a major version. Frozen, so
@@ -35,7 +35,8 @@ export const MOUTHS: readonly Mouth[] = Object.freeze([
 ]);
 export const TOPS: readonly Top[] = Object.freeze(['none', 'antenna', 'twin', 'horns', 'fin', 'bolt', 'dish']);
 export const SIDES: readonly Sides[] = Object.freeze(['none', 'bolts', 'ears', 'handles']);
-export const SHAPES: readonly Shape[] = Object.freeze(['square', 'circle', 'triangle', 'diamond']);
+/** Every cell shape a caller can ask for, shared by every style (src/core/options.ts). */
+export { SHAPES } from '../../core/options.js';
 // 'none' comes first in these three: a seed draws it unless a roll says
 // otherwise, then picks from the rest (see maybePick).
 export const PATTERNS: readonly Pattern[] = Object.freeze(['none', 'stripe', 'rivets', 'chin']);

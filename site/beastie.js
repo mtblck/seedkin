@@ -10,7 +10,8 @@ import {
   resolveTraits,
   SHAPES,
 } from '/lib/styles/beastie/index.js';
-import { playground, sharedGroups } from '/playground.js';
+import { sharedGroups } from '/options-panel.js';
+import { playground } from '/playground.js';
 
 const EYES = { one: 'one eye', two: 'two eyes', three: 'three eyes', stalks: 'eyes on stalks', tiny: 'tiny eyes' };
 

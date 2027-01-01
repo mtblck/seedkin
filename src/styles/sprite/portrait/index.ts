@@ -5,6 +5,7 @@
  *
  * @packageDocumentation
  */
+import { toDataUri } from '../../../core/options.js';
 import { type Colours, mix } from '../../../core/portrait/canvas.js';
 import { duetOf, type Figure, portraitOf } from '../../../core/portrait/compose.js';
 import { motion } from '../../../core/portrait/motion.js';
@@ -137,7 +138,7 @@ export function portrait(seed: string, opts: SpritePortraitOptions = {}): string
  * @returns A `data:image/svg+xml` URI
  */
 export function portraitDataUri(seed: string, opts: SpritePortraitOptions = {}): string {
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(portrait(seed, opts))}`;
+  return toDataUri(portrait(seed, opts));
 }
 
 /**

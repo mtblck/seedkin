@@ -5,6 +5,7 @@
  *
  * @packageDocumentation
  */
+import { toDataUri } from '../../../core/options.js';
 import { type Colours, createPix, ink, mix, shadeRuns } from '../../../core/portrait/canvas.js';
 import { duetOf, type Figure, portraitOf } from '../../../core/portrait/compose.js';
 import { motion } from '../../../core/portrait/motion.js';
@@ -114,7 +115,7 @@ export function portrait(seed: string, opts: NogginPortraitOptions = {}): string
  * @returns A `data:image/svg+xml` URI
  */
 export function portraitDataUri(seed: string, opts: NogginPortraitOptions = {}): string {
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(portrait(seed, opts))}`;
+  return toDataUri(portrait(seed, opts));
 }
 
 /**

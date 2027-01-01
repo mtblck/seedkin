@@ -65,7 +65,7 @@ describe('highlightPage', () => {
 
   it('gives every sample on the site a language', () => {
     const files = fs.readdirSync('site', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.html'));
-    for (const file of [...files.map((f) => path.join('site', f)), 'scripts/styles.mjs']) {
+    for (const file of [...files.map((f) => path.join('site', f)), 'scripts/styles.mjs', 'scripts/styles-data.mjs']) {
       for (const [tag] of fs.readFileSync(file, 'utf8').matchAll(/<pre\b[^>]*>\s*<code\b[^>]*>/g)) {
         if (/id="(portrait-)?code"/.test(tag)) continue; // the playground's, highlighted as it's written
         expect(tag, file).toMatch(/class="language-/);

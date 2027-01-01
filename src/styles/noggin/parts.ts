@@ -22,5 +22,5 @@ export const EYEWEAR: readonly Eyewear[] = Object.freeze(['none', 'glasses', 'sh
 export const HEADWEAR: readonly Headwear[] = Object.freeze(['none', 'beanie', 'earring', 'headband', 'headscarf']);
 /** Cell shapes a seed picks from; squares come up twice as often. */
 export const SHAPE_ODDS: readonly Shape[] = Object.freeze(['square', 'circle', 'square']);
-/** Every cell shape a caller can ask for. */
-export const SHAPES: readonly Shape[] = Object.freeze(['square', 'circle', 'triangle', 'diamond']);
+/** Every cell shape a caller can ask for, shared by every style (src/core/options.ts). */
+export { SHAPES } from '../../core/options.js';

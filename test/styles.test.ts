@@ -42,6 +42,16 @@ describe('style pages', () => {
     expect(styleGuide('snoot', snoot, '1.0')).toContain(`${snoot.EXTRAS.filter((e) => e !== 'none').length} extras`);
   });
 
+  it('takes the option types from what each style exports', () => {
+    const page = styleGuide('sprite', { ...sprite, LOOKS: ['gapped', 'new-look'], ELEMENTS: ['fire', 'ice'] }, '1.0');
+    expect(page).toContain("<code>'gapped' | 'new-look'</code>");
+    expect(page).toContain("<code>'fire' | 'ice'</code>");
+    expect(styleGuide('botling', botling, '1.0')).toContain(
+      `<code>${botling.FRAMES.map((f) => `'${f}'`).join(' | ')}</code>`,
+    );
+    expect(() => styleGuide('botling', { ...botling, SHAPES: undefined }, '1.0')).toThrow("doesn't export SHAPES");
+  });
+
   it("lists the style's own options and default title", () => {
     expect(styleGuide('noggin', noggin, '1.0')).toContain('<code>skin</code>');
     expect(styleGuide('snoot', snoot, '1.0')).not.toContain('<code>skin</code>');

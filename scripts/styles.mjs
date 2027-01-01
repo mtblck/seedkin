@@ -3,136 +3,13 @@
 // Each page keeps only its own words: its meta tags and its story. Pure functions, tested in
 // test/styles.test.ts.
 
-/**
- * Every style in the order the site shows them. `label` names one avatar on the page
- * ('robot', 'Snoot'); `kind` is what it is ('robot', 'animal'); `moves` is what `animate` does; `parts` are the exported lists
- * the Details count, as [export, plural]; `options` are the style's own options for the table.
- */
-export const STYLES = [
-  {
-    name: 'botling',
-    title: 'Botling',
-    status: 'stable',
-    label: 'robot',
-    kind: 'robot',
-    moves: 'Hovers, blinks and talks; its top piece wobbles, its side pieces twitch and a scanline sweeps its screen.',
-    defaultTitle: 'Robot avatar',
-    parts: [
-      ['HEADS', 'heads'],
-      ['EYES', 'eyes'],
-      ['MOUTHS', 'mouths'],
-      ['TOPS', 'tops'],
-      ['SIDES', 'side pieces'],
-      ['ACCESSORIES', 'accessories'],
-    ],
-    palette:
-      'Index into <code>PALETTES</code>, or a palette object: one of <code>HOLIDAY_PALETTES</code>, or your own.',
-    details: [
-      [
-        'Before 2.0',
-        'The <code>botling</code> package. Import from <code>seedkin/botling</code> instead: every seed draws the same robot.',
-      ],
-    ],
-    options: [],
-  },
-  {
-    name: 'snoot',
-    title: 'Snoot',
-    status: 'stable',
-    label: 'Snoot',
-    kind: 'animal',
-    moves: 'Hovers, blinks and twitches its ears.',
-    defaultTitle: 'Animal avatar',
-    parts: [
-      ['SPECIES', 'species'],
-      ['EYES', 'eyes'],
-      ['MARKINGS', 'markings'],
-      ['EXTRAS', 'extras'],
-    ],
-    palette:
-      "Index into Snoot's <code>PALETTES</code> (its coats), or a palette object: one of <code>HOLIDAY_PALETTES</code>, or your own.",
-    options: [],
-  },
-  {
-    name: 'noggin',
-    title: 'Noggin',
-    status: 'stable',
-    label: 'Noggin',
-    kind: 'person',
-    moves: 'Hovers, blinks and talks.',
-    defaultTitle: 'Person avatar',
-    parts: [
-      ['SKIN_TONES', 'skin tones'],
-      ['HAIRS', 'hairstyles'],
-      ['HAIR_COLOURS', 'hair colours'],
-      ['EYES', 'eyes'],
-      ['MOUTHS', 'mouths'],
-      ['FACIAL', 'kinds of facial hair'],
-      ['EYEWEAR', 'kinds of eyewear'],
-      ['HEADWEAR', 'kinds of headwear and earrings'],
-    ],
-    palette:
-      "Index into Noggin's <code>PALETTES</code> (its outfits); or a palette object laid over the seed's colours, such as an outfit from <code>HOLIDAY_PALETTES</code>, which keeps the seed's skin and hair.",
-    options: [
-      [
-        'skin',
-        '<code>number</code>',
-        'picked by the seed',
-        'Index into <code>SKIN_TONES</code>, lightest first. Hair and outfit move to colours that stand out from it.',
-      ],
-    ],
-  },
-  {
-    name: 'beastie',
-    title: 'Beastie',
-    status: 'stable',
-    label: 'Beastie',
-    kind: 'monster',
-    moves: 'Hovers, blinks and talks; horns and antennae wobble, arms and wings twitch.',
-    defaultTitle: 'Monster avatar',
-    parts: [
-      ['BODIES', 'bodies'],
-      ['EYES', 'eyes'],
-      ['MOUTHS', 'mouths'],
-      ['TOPS', 'tops'],
-      ['SIDES', 'side pieces'],
-    ],
-    palette:
-      "Index into Beastie's <code>PALETTES</code> (its hides), or a palette object: one of <code>HOLIDAY_PALETTES</code>, or your own.",
-    options: [],
-  },
-  {
-    name: 'sprite',
-    title: 'Sprite',
-    status: 'stable',
-    label: 'Sprite',
-    kind: 'sprite',
-    moves:
-      'Flips through four frames: flames sway, drops wobble, clouds hover, and embers, bubbles and stars drift around it.',
-    smallMoves: 'animated, it moves the same way',
-    defaultTitle: 'Sprite avatar',
-    shapeDefault: "<code>'square'</code>",
-    parts: [
-      ['ELEMENTS', 'elements'],
-      ['EYES', 'eyes'],
-      ['MOUTHS', 'mouths'],
-    ],
-    palette:
-      "Index into Sprite's <code>PALETTES</code>, or a palette object: one of <code>HOLIDAY_PALETTES</code>, or your own. The seed picks from its element's.",
-    options: [
-      [
-        'element',
-        "<code>'fire' | 'water' | 'earth' | 'wind' | 'space'</code>",
-        'picked by the seed',
-        'The element. The rest of the seed stays the same: its form, face and palette choice.',
-      ],
-    ],
-  },
-];
+import { STYLES } from './styles-data.mjs';
+
+export { STYLES };
 
 const byName = (name) => {
   const style = STYLES.find((s) => s.name === name);
-  if (!style) throw new Error(`no style called ${name} in scripts/styles.mjs`);
+  if (!style) throw new Error(`no style called ${name} in scripts/styles-data.mjs`);
   return style;
 };
 
@@ -175,15 +52,23 @@ export function playground(template, name) {
   return template.replaceAll('{{label}}', s.label).replaceAll('{{small-note}}', note);
 }
 
-/** The options every style takes, then the style's own. */
-function optionRows(s) {
+/**
+ * A type cell listing the values an exported list holds, as the style's types spell them.
+ *
+ * @param {Record<string, unknown>} lib - The style's module
+ * @param {string} key - The list, such as 'SHAPES'
+ * @returns {string} HTML
+ */
+function union(lib, key) {
+  const list = lib[key];
+  if (!Array.isArray(list)) throw new Error(`the style doesn't export ${key}`);
+  return `<code>${list.map((v) => `'${v}'`).join(' | ')}</code>`;
+}
+
+/** The options every style takes, then the style's own, with the types its exports give. */
+function optionRows(s, lib) {
   const shared = [
-    [
-      'shape',
-      "<code>'square' | 'circle' | 'triangle' | 'diamond'</code>",
-      s.shapeDefault ?? 'picked by the seed',
-      'Cell shape.',
-    ],
+    ['shape', union(lib, 'SHAPES'), s.shapeDefault ?? 'picked by the seed', 'Cell shape.'],
     ['palette', '<code>number | Palette</code>', 'picked by the seed', s.palette],
     ['size', '<code>number</code>', '<code>96</code>', 'Width and height in pixels.'],
     [
@@ -200,13 +85,13 @@ function optionRows(s) {
     ],
     [
       'look',
-      "<code>'gapped' | 'flat' | 'inked' | 'soft' | 'soft-inked' | 'sticker'</code>",
+      union(lib, 'LOOKS'),
       "<code>'gapped'</code>",
       'How the cells are drawn: apart, or merged into flat shapes. See <a href="/docs/botling/#looks">Looks</a>.',
     ],
     [
       'frame',
-      "<code>'square' | 'rounded' | 'squircle' | 'circle'</code>",
+      union(lib, 'FRAMES'),
       "<code>'square'</code>",
       'The outline of the background. Outside it the image is transparent.',
     ],
@@ -224,7 +109,8 @@ function optionRows(s) {
       'Accessible name. <code>null</code> marks the image decorative.',
     ],
   ];
-  return [...shared, ...s.options];
+  const own = s.options.map(([opt, type, ...rest]) => [opt, type.union ? union(lib, type.union) : type, ...rest]);
+  return [...shared, ...own];
 }
 
 /** Usage samples, one per tab. */
@@ -314,7 +200,7 @@ export function styleGuide(name, lib, kb) {
   ]
     .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
     .join('');
-  const rows = optionRows(s)
+  const rows = optionRows(s, lib)
     .map(
       ([opt, type, def, what]) =>
         `<tr><td><code>${opt}</code></td><td data-label="Type">${type}</td><td data-label="Default">${def}</td><td>${what}</td></tr>`,

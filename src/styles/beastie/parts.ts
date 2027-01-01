@@ -1,4 +1,4 @@
-import type { Body, Eyes, Mouth, Shape, Sides, Top } from './types.js';
+import type { Body, Eyes, Mouth, Sides, Top } from './types.js';
 
 /** Every list a seed picks from. Changing one changes existing Beasties. */
 export const BODIES: readonly Body[] = Object.freeze(['blob', 'tall', 'wide', 'ghost', 'box']);
@@ -6,5 +6,5 @@ export const EYES: readonly Eyes[] = Object.freeze(['one', 'two', 'three', 'stal
 export const MOUTHS: readonly Mouth[] = Object.freeze(['fangs', 'toothy', 'grin', 'o', 'tongue']);
 export const TOPS: readonly Top[] = Object.freeze(['none', 'horns', 'antennae', 'spikes', 'tuft']);
 export const SIDES: readonly Sides[] = Object.freeze(['none', 'arms', 'wings']);
-/** Every cell shape; a seed picks any of them. */
-export const SHAPES: readonly Shape[] = Object.freeze(['square', 'circle', 'triangle', 'diamond']);
+/** Every cell shape a caller can ask for, shared by every style (src/core/options.ts). */
+export { SHAPES } from '../../core/options.js';

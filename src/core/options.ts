@@ -1,6 +1,6 @@
 import { FRAMES } from './render/frame.js';
 import { LOOKS } from './render/look.js';
-import type { Detail, Frame, Look, Palette } from './types.js';
+import type { Detail, Frame, Look, Palette, Shape } from './types.js';
 
 /** Options every style's renderer takes, besides its own `shape` and `palette`. */
 export interface CommonOptions {
@@ -101,3 +101,46 @@ export function checkPalette(style: string, custom: object | null): Palette {
   }
   return checked;
 }
+
+/**
+ * Every cell shape a caller can ask for. Botling and Beastie seeds pick from it by index, so its
+ * order and length are part of ADR 0001's promise.
+ */
+export const SHAPES: readonly Shape[] = Object.freeze(['square', 'circle', 'triangle', 'diamond']);
+
+/**
+ * Checks a `shape` option.
+ *
+ * @param style - The style's name, for error messages
+ * @param shape - The option's value
+ * @returns The shape, known to be one of {@link SHAPES}
+ */
+export function checkShape(style: string, shape: unknown): Shape {
+  if (!SHAPES.includes(shape as Shape)) throw new RangeError(`${style}: unknown shape "${String(shape)}"`);
+  return shape as Shape;
+}
+
+/**
+ * Checks an index option, such as a numeric `palette`, so a bad value fails loudly instead of drawing nothing.
+ *
+ * @param style - The style's name, for error messages
+ * @param name - The option's name
+ * @param value - The option's value
+ * @param length - How many there are to index
+ * @param extra - Added to the message, such as `, or a palette object`
+ * @returns The index
+ */
+export function checkIndex(style: string, name: string, value: unknown, length: number, extra = ''): number {
+  if (!Number.isInteger(value) || (value as number) < 0 || (value as number) >= length) {
+    throw new RangeError(`${style}: ${name} must be an integer from 0 to ${length - 1}${extra}`);
+  }
+  return value as number;
+}
+
+/**
+ * An SVG as a data URI, for an `<img src>` or CSS `url()`.
+ *
+ * @param svg - A standalone SVG document
+ * @returns A `data:image/svg+xml` URI
+ */
+export const toDataUri = (svg: string): string => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
