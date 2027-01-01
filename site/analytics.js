@@ -8,6 +8,8 @@
   if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
   // A browser opted out with ?mb-ignore isn't counted here either, as the privacy page says.
   // peepless.js is deferred before this file, so it has already read the link and stored the note.
+  // Nor is one that sends Global Privacy Control, as peepless is told (data-respect-gpc).
+  if (navigator.globalPrivacyControl === true) return;
   try {
     if (localStorage.getItem('peepless:ignore') === '1') return;
   } catch {

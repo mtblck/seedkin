@@ -101,15 +101,12 @@ jobs:
             echo "::notice::$name@$version is already on npm; skipping the publish."
             echo "published=true" >> "$GITHUB_OUTPUT"
           fi
-      # The same checks as prepublishOnly, so a red check stops the publish (and, from main,
+      # prepublishOnly's checks and build, so a red check stops the publish (and, from main,
       # the tag). The tarball packed from this build is what ships.
       - name: Check and pack
         if: steps.version.outputs.release == 'true' && steps.npm.outputs.published != 'true'
         run: |
-          npm run lint
-          npm run typecheck
-          npm test
-          npm run build
+          npm run prepublishOnly
           npm pack --ignore-scripts
       - if: steps.version.outputs.release == 'true' && steps.npm.outputs.published != 'true'
         uses: actions/upload-artifact@v7
@@ -118,6 +115,8 @@ jobs:
           path: '*.tgz'
           if-no-files-found: error
           retention-days: 7
+          # A re-run of all jobs packs and uploads again.
+          overwrite: true
 
   # Publishes the checked tarball, tags the commit and makes the GitHub release. It runs
   # none of the repo's scripts.

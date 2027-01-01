@@ -64,12 +64,13 @@ describe('playground hash', () => {
 
 describe('analytics URL strip', () => {
   /** Runs site/analytics.js as a page would, on a given host, and returns what it queued. */
-  const load = (hostname: string, ignored = false): { vaq: unknown[][]; scripts: string[] } => {
+  const load = (hostname: string, ignored = false, gpc = false): { vaq: unknown[][]; scripts: string[] } => {
     const scripts: string[] = [];
     const window: { vaq?: unknown[][] } = {};
     runInNewContext(readFileSync('site/analytics.js', 'utf8'), {
       window,
       location: { hostname },
+      navigator: { globalPrivacyControl: gpc },
       localStorage: { getItem: (k: string) => (ignored && k === 'peepless:ignore' ? '1' : null) },
       document: {
         createElement: () => ({}),
@@ -94,8 +95,14 @@ describe('analytics URL strip', () => {
     );
   });
 
-  it('sends nothing on localhost or from a browser that opted out', () => {
-    for (const run of [load('localhost'), load('127.0.0.1'), load('[::1]'), load('seedkin.dev', true)]) {
+  it('sends nothing on localhost, from a browser that opted out or one that sends GPC', () => {
+    for (const run of [
+      load('localhost'),
+      load('127.0.0.1'),
+      load('[::1]'),
+      load('seedkin.dev', true),
+      load('seedkin.dev', false, true),
+    ]) {
       expect(run.vaq).toEqual([]);
       expect(run.scripts).toEqual([]);
     }

@@ -83,7 +83,7 @@ for (const file of pages) {
   let page = fs
     .readFileSync(path.join(site, file), 'utf8')
     .replace(/{{(head|header|footer)}}/g, (_, name) => partials[name])
-    .replaceAll('{{tipjar}}', file.startsWith('docs') ? docsTip : tip)
+    .replaceAll('{{tipjar}}', docsSlug(file) !== undefined ? docsTip : tip)
     .replaceAll('{{logo}}', logo)
     .replace(/{{(version|botling-kb)}}/g, (_, name) => figures[name]);
   if (file.split(path.sep).join('/') === 'changelog/index.html') {
