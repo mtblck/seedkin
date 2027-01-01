@@ -1,0 +1,101 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`beastie looks and frames > draws every frame the same as when it was released 1`] = `
+{
+  "circle": "a64f7d3836623650",
+  "rounded": "19fc1ea305016876",
+  "square": "8a0529874c6367b0",
+  "squircle": "15c8889a55a08617",
+}
+`;
+
+exports[`beastie looks and frames > draws every look the same as when it was released 1`] = `
+{
+  "flat": "767f063f24ae8ce9",
+  "gapped": "8a0529874c6367b0",
+  "inked": "04ced0981b6c5d26",
+  "soft": "eeff6e2581395a11",
+  "soft-inked": "7a799564f1bed06f",
+  "sticker": "69bde1a83de14de0",
+}
+`;
+
+exports[`botling looks and frames > draws every frame the same as when it was released 1`] = `
+{
+  "circle": "c0bd55ff6569d9a3",
+  "rounded": "d54a9288bdfa6f46",
+  "square": "e2f84ab22ad698b5",
+  "squircle": "68ebebed51e47fdf",
+}
+`;
+
+exports[`botling looks and frames > draws every look the same as when it was released 1`] = `
+{
+  "flat": "0cf441199ebf6dc2",
+  "gapped": "e2f84ab22ad698b5",
+  "inked": "b31a406f1f50e73c",
+  "soft": "94e786d0383915b6",
+  "soft-inked": "3feeeab27e99c463",
+  "sticker": "358cd13525ddbdfb",
+}
+`;
+
+exports[`noggin looks and frames > draws every frame the same as when it was released 1`] = `
+{
+  "circle": "629d34ddc0e5f0f2",
+  "rounded": "27234da7eced3adb",
+  "square": "f2861dc0a7012e75",
+  "squircle": "6a16e5c33287c195",
+}
+`;
+
+exports[`noggin looks and frames > draws every look the same as when it was released 1`] = `
+{
+  "flat": "28c6a1e6de8df072",
+  "gapped": "f2861dc0a7012e75",
+  "inked": "9b0e576a4cf03887",
+  "soft": "929b9214315211a4",
+  "soft-inked": "cde6d96bde077ede",
+  "sticker": "9bdba4e39381669d",
+}
+`;
+
+exports[`snoot looks and frames > draws every frame the same as when it was released 1`] = `
+{
+  "circle": "b68dde182df1b488",
+  "rounded": "a59960f52104162c",
+  "square": "86736d7eee861b77",
+  "squircle": "e611e34d4bf3f660",
+}
+`;
+
+exports[`snoot looks and frames > draws every look the same as when it was released 1`] = `
+{
+  "flat": "1e5bd723cbe1ef28",
+  "gapped": "86736d7eee861b77",
+  "inked": "3a1a820b632bde83",
+  "soft": "da8ac11f160f1201",
+  "soft-inked": "dd28dcd1d76282f8",
+  "sticker": "bccae4956879b2da",
+}
+`;
+
+exports[`sprite looks and frames > draws every frame the same as when it was released 1`] = `
+{
+  "circle": "0937bef651a7e3a0",
+  "rounded": "e3487aa47b1c2750",
+  "square": "5468efd0fdf48c7f",
+  "squircle": "5d7284b110998167",
+}
+`;
+
+exports[`sprite looks and frames > draws every look the same as when it was released 1`] = `
+{
+  "flat": "976d000714b3c721",
+  "gapped": "5468efd0fdf48c7f",
+  "inked": "9602f1121ea564c0",
+  "soft": "0087758daaef7907",
+  "soft-inked": "2a677da1520f8d20",
+  "sticker": "432152bf21aab2ab",
+}
+`;

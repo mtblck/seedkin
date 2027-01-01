@@ -86,6 +86,7 @@ section.family { display: grid; gap: 12px; padding-top: 8px; border-top: 1px sol
 .chip.good { color: var(--good); }
 .chip.warn { color: var(--warn); }
 .wall { display: flex; flex-wrap: wrap; gap: 6px; }
+/* biome-ignore lint/style/noDescendingSpecificity: .wall buttons are never .seg buttons */
 .wall button { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 22%; line-height: 0; }
 .wall button svg { display: block; }
 .tiny { display: flex; flex-wrap: wrap; gap: 4px; }

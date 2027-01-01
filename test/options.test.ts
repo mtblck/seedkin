@@ -20,6 +20,12 @@ describe('shared option checks', () => {
         );
     });
 
+    it(`${name} refuses a title SVG can't hold with a RangeError`, () => {
+      for (const title of [42, {}, 'a\u0001b', 'a\ufffeb', 'a\ud800b', 'a\udc00'])
+        expect(() => draw('x', { title })).toThrow(RangeError);
+      for (const title of ['Ada 🙂', 'tab\there', null]) expect(() => draw('x', { title })).not.toThrow();
+    });
+
     it(`${name} exports the shared SHAPES, in order`, () => {
       expect(style.SHAPES).toBe(SHAPES);
       expect(SHAPES).toEqual(['square', 'circle', 'triangle', 'diamond']);

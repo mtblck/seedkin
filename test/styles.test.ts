@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { DOCS } from '../scripts/docs.mjs';
 import { playground, STYLES, styleGuide, styleOf, styleTabs } from '../scripts/styles.mjs';
+import { API_STYLES } from '../server/avatar.js';
 import * as beastie from '../src/styles/beastie/index.js';
 import * as botling from '../src/styles/botling/index.js';
 import * as noggin from '../src/styles/noggin/index.js';
@@ -15,6 +17,26 @@ describe('style pages', () => {
     expect(pages.map((d) => d.name).sort()).toEqual(STYLES.map((s) => s.name).sort());
     const exports = JSON.parse(fs.readFileSync('package.json', 'utf8')).exports;
     for (const { name } of STYLES) expect(exports[`./${name}`], name).toBeDefined();
+  });
+
+  it('lists the same styles everywhere a list is kept by hand', () => {
+    const names = STYLES.map((s) => s.name).sort();
+    expect(Object.keys(LIBS).sort(), 'test LIBS').toEqual(names);
+    expect(Object.keys(API_STYLES).sort(), 'server API_STYLES').toEqual(names);
+    const docs = DOCS.find((g) => g.group === 'Styles')?.pages.map(([slug]) => slug) ?? [];
+    expect(docs.filter((slug) => slug !== 'portraits').sort(), 'docs.mjs Styles').toEqual(names);
+    const portraits = /const STYLES = \[([^\]]*)\]/.exec(fs.readFileSync('site/portraits.js', 'utf8'))?.[1] ?? '';
+    expect([...portraits.matchAll(/'([a-z]+)'/g)].map((m) => m[1]).sort(), 'site/portraits.js').toEqual(names);
+    const vercel = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
+    const redirects = vercel.redirects.map((r: { source: string }) => /^\/styles\/([a-z]+)$/.exec(r.source)?.[1]);
+    expect(redirects.filter(Boolean).sort(), 'vercel.json /styles/ redirects').toEqual(names);
+    const docsRoute =
+      vercel.redirects.find((r: { source: string }) => r.source.startsWith('/docs/:page('))?.source ?? '';
+    for (const name of names) expect(docsRoute.split(/[(|)]/), `vercel.json /docs/ route for ${name}`).toContain(name);
+    const portraitExports = Object.keys(JSON.parse(fs.readFileSync('package.json', 'utf8')).exports)
+      .map((k) => /^\.\/([a-z]+)\/portrait$/.exec(k)?.[1])
+      .filter(Boolean);
+    expect(portraitExports.sort(), 'package.json ./<style>/portrait').toEqual(names);
   });
 
   it('knows a style page from its path', () => {

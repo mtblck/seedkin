@@ -3,9 +3,14 @@
 import '/code.js';
 import '/search.js';
 
-document.querySelector('.theme').addEventListener('click', () => {
+// A toggle button named for the dark theme, so screen readers hear whether it's on.
+const theme = document.querySelector('.theme');
+const showTheme = () => theme.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === 'dark'));
+showTheme();
+theme.addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
+  showTheme();
   try {
     localStorage.setItem('seedkin-theme', next);
   } catch {

@@ -16,6 +16,7 @@ export const STICKER_SCALE = 0.86;
 
 const isSoft = (look: Look, shape: Shape): boolean =>
   shape === 'square' && (look === 'soft' || look === 'soft-inked' || look === 'sticker');
+/** The colour of cell (x, y) in a grid, or `null` for an empty cell or one off the grid. */
 export const at = (g: ColourGrid, x: number, y: number): string | null => g[y]?.[x] ?? null;
 /** Corners clockwise from top left, as steps toward each. */
 const CORNERS = [

@@ -35,10 +35,11 @@ function addCopy(pre) {
       track('copied');
     } catch {
       btn.textContent = 'Select and copy';
+      status.textContent = "Couldn't copy. Select the code and copy it.";
     }
     timer = setTimeout(() => {
       btn.textContent = 'Copy';
-      if (status.textContent === 'Code copied') status.textContent = '';
+      status.textContent = '';
     }, 1600);
   });
   box.append(btn);

@@ -41,11 +41,16 @@ const assets = config.headers?.find((h) => h.source === '/assets/(.*)')?.headers
 if (assets.find((h) => h.key === 'Cache-Control')?.value !== 'public, max-age=31536000, immutable')
   fail('vercel.json must cache /assets/(.*) with Cache-Control: public, max-age=31536000, immutable');
 
-// Every page and partial under site/.
-const htmlFiles = fs
-  .readdirSync(path.join(root, 'site'), { recursive: true })
-  .filter((f) => f.endsWith('.html'))
-  .map((f) => `site/${f.split(path.sep).join('/')}`);
+// Every page and partial under site/, and the built pages in dist-site/ when there is a build,
+// since scripts/site.mjs and tipjar add markup the sources don't have.
+const pagesIn = (dir) =>
+  fs.existsSync(path.join(root, dir))
+    ? fs
+        .readdirSync(path.join(root, dir), { recursive: true })
+        .filter((f) => f.endsWith('.html'))
+        .map((f) => `${dir}/${f.split(path.sep).join('/')}`)
+    : [];
+const htmlFiles = [...pagesIn('site'), ...pagesIn('dist-site')];
 for (const file of htmlFiles) {
   const html = read(file);
   // JSON-LD is data the browser never runs, so the CSP doesn't apply to it.
