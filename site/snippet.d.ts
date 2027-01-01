@@ -33,3 +33,4 @@ export function portraitOptions(
   extra?: Record<string, unknown>,
 ): { animate?: boolean; holiday?: Holiday; palette?: number; element?: string; skin?: number };
 export function portraitSnippet(state: PortraitState & { seed: string }, name?: string): string;
+export function imageUrl(state: PlaygroundState, name?: string): string;

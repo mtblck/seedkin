@@ -21,6 +21,8 @@ any change to the avatar a seed draws is a major version.
 - Search says on screen when no page matches, or when it couldn't load, instead of showing an empty box.
 - The home page's "Try the playground" button and "Meet the …" links carry the seed you typed, as the avatar tiles already did.
 - The "Skip to content" link shows above the sticky header when it has keyboard focus.
+- Links inside text have an underline you can see: it was 1.3:1 against the page, and is now about 7.5:1.
+- The playground has a "Copy image URL" button, giving the seedkin.dev image URL for the avatar on screen with the options you picked.
 - No page scrolls sideways on a phone any more. Long code and image URLs wrap, the About comparison is one card per feature, and the docs tables stack into one block per row with each value named. The header also fits between 640 and 700px wide.
 - Pages load less JavaScript: each page's scripts are bundled and minified, so the home page fetches about 41 KB (gzipped) in 22 files instead of 90 KB in 96, and a style's playground loads only that style (24 to 27 KB, was about 100 KB). The bundles have hashed names and are cached for a year.
 - A playground or home page link with a seed longer than 200 characters now opens with the seed cut to 200, as the seed box and the image URLs already limit it, instead of loading it whole.
