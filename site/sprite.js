@@ -14,7 +14,8 @@ import {
   sprite,
   spriteDataUri,
 } from '/lib/styles/sprite/index.js';
-import { playground, sharedGroups } from '/playground.js';
+import { sharedGroups } from '/options-panel.js';
+import { playground } from '/playground.js';
 
 const EYES = {
   dots: 'dot eyes',

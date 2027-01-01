@@ -11,7 +11,8 @@ import {
   SHAPES,
   SKIN_TONES,
 } from '/lib/styles/noggin/index.js';
-import { playground, sharedGroups } from '/playground.js';
+import { sharedGroups } from '/options-panel.js';
+import { playground } from '/playground.js';
 
 /** Names the big Noggin for screen readers, so a change of seed or option is heard. */
 function describe(seed, options) {

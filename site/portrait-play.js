@@ -4,9 +4,8 @@
 // inlined SVG.
 import { highlight } from '/highlight.js';
 import { portraitLib } from '/portrait-lib.js';
-import { save, sayer } from '/save.js';
+import { copyText, downloadButtons, imageFile, sayer } from '/save.js';
 import { portraitOptions, portraitSnippet } from '/snippet.js';
-import { track } from '/track.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -46,43 +45,21 @@ export function portraitPlay(name, state) {
     }, 200);
   }
 
-  $('copy-portrait').addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(portraitSnippet(state(), name));
-      say('Code copied');
-      track('copied');
-    } catch {
-      say("Couldn't copy the code; select it and copy instead");
-    }
-  });
+  $('copy-portrait').addEventListener('click', () => copyText(say, portraitSnippet(state(), name), 'Code'));
   // The SVG as drawn; a PNG is the still portrait at 512px.
-  let busy = false;
-  $('portrait-downloads').addEventListener('click', async (e) => {
-    const format = e.target.closest('button[data-format]')?.dataset.format;
-    if (!format || busy) return;
+  downloadButtons($('portrait-downloads'), say, (format) => {
     // Copied now: the seed can change while the PNG is being made.
     const s = { ...state() };
-    const file = `${name}-portrait-${s.seed.slice(0, 40) || name}.${format}`;
-    busy = true;
-    $('portrait-downloads').setAttribute('aria-busy', 'true');
-    try {
-      const { portrait } = await load();
-      let blob;
-      if (format === 'svg') blob = new Blob([portrait(s.seed, portraitOptions(s))], { type: 'image/svg+xml' });
-      else {
-        const svg = portrait(s.seed, { ...portraitOptions(s, { size: 512, title: null }), animate: false });
-        const { still } = await import('/export.js');
-        blob = await still(svg, 512, 'png');
-      }
-      save(blob, file);
-      say(`${format.toUpperCase()} downloaded`);
-      track('downloaded');
-    } catch {
-      say(`Couldn't make the ${format.toUpperCase()}`);
-    } finally {
-      busy = false;
-      $('portrait-downloads').removeAttribute('aria-busy');
-    }
+    const label = format.toUpperCase();
+    return {
+      file: `${name}-portrait-${s.seed.slice(0, 40) || name}.${format}`,
+      label,
+      fail: `Couldn't make the ${label}`,
+      make: async () => {
+        const { portrait } = await load();
+        return imageFile((extra, over) => portrait(s.seed, { ...portraitOptions(s, extra), ...over }), format);
+      },
+    };
   });
   return redraw;
 }

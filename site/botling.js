@@ -11,7 +11,8 @@ import {
   resolveTraits,
   SHAPES,
 } from '/lib/styles/botling/index.js';
-import { playground, sharedGroups } from '/playground.js';
+import { sharedGroups } from '/options-panel.js';
+import { playground } from '/playground.js';
 
 const ACCESSORY_NAMES = { headphones: 'headphones', visor: 'a visor band', bow: 'a bow', cap: 'a cap' };
 
