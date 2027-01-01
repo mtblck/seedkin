@@ -87,3 +87,22 @@ export function portraitSnippet(state, name = 'botling') {
   const seed = JSON.stringify(state.seed).replaceAll("'", "\\'").replace(/^"|"$/g, "'");
   return `import { portrait } from 'seedkin/${name}/portrait';\n\nportrait(${seed}${args.length ? `, { ${args.join(', ')} }` : ''})`;
 }
+
+/** Where the image URL API lives; a copied URL points here wherever the page was served from. */
+const API = 'https://seedkin.dev/api/2.x';
+
+/**
+ * The image URL for the avatar on screen (ADR 0017): the same options as the code, as a
+ * query the API reads back into them, with a holiday palette by name.
+ *
+ * @param {{ seed: string, shape: string, look?: string, frame?: string, palette: string, grid: string, motion?: string }} state - The playground's choices
+ * @param {string} [name] - The style's name, such as snoot
+ * @returns {string} An https://seedkin.dev/api/2.x/<style>/svg?seed=... URL
+ */
+export function imageUrl(state, name = 'botling') {
+  const query = [['seed', state.seed]];
+  if (isHoliday(state.palette)) query.push(['palette', state.palette]);
+  for (const [k, v] of Object.entries(options(state))) query.push([k === 'showGrid' ? 'grid' : k, String(v)]);
+  const q = query.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
+  return `${API}/${name}/svg?${q}`;
+}

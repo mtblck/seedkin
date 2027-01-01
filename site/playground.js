@@ -7,7 +7,7 @@ import { highlight } from '/highlight.js';
 import { pickAcross } from '/pick.js';
 import { portraitPlay } from '/portrait-play.js';
 import { save, sayer } from '/save.js';
-import { options as optionsFor, snippet as snippetFor } from '/snippet.js';
+import { imageUrl, options as optionsFor, snippet as snippetFor } from '/snippet.js';
 import { track } from '/track.js';
 
 const $ = (id) => document.getElementById(id);
@@ -280,6 +280,10 @@ export function playground(style) {
   });
   $('copy-code').addEventListener('click', () => copy(snippet(), 'Code'));
   $('copy-svg').addEventListener('click', () => copy(drawStyle(state.seed, options()), 'SVG'));
+  // The API needs a seed (ADR 0017), so an empty box gets a hint rather than a URL that fails.
+  $('copy-url').addEventListener('click', () =>
+    state.seed ? copy(imageUrl(state, name), 'Image URL') : say('Type a seed to get its image URL'),
+  );
 
   /**
    * The image as a file. PNG and JPG are the still avatar at 512px; a 256px GIF moves if
