@@ -104,7 +104,7 @@ body::before {
 }
 a {
   color: inherit;
-  text-decoration-color: var(--rule);
+  text-decoration-color: var(--ink-2);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
 }
