@@ -16,7 +16,9 @@ describe('playground image URL', () => {
 
   it('escapes the seed and names a holiday palette', () => {
     const url = imageUrl({ seed: "Sam & Jo's #1?", ...auto, palette: 'halloween', grid: 'off' }, 'snoot');
-    expect(url).toBe("https://seedkin.dev/api/2.x/snoot/svg?seed=Sam%20%26%20Jo's%20%231%3F&palette=halloween&grid=false");
+    expect(url).toBe(
+      "https://seedkin.dev/api/2.x/snoot/svg?seed=Sam%20%26%20Jo's%20%231%3F&palette=halloween&grid=false",
+    );
   });
 
   const states: Omit<PlaygroundState, 'seed'>[] = [
