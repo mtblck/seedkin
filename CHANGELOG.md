@@ -9,7 +9,7 @@ any change to the avatar a seed draws is a major version.
 
 ## [2.7.4] - 2027-01-01
 
-2.7.3 never reached npm: its release run stopped before publishing, on a bug in the publish step (fixed in #157). 2.7.4 is the same package, so these are the changes since 2.7.2.
+2.7.3 never reached npm: its release run stopped before publishing, on a bug in the publish step (fixed in [#157](https://github.com/mtblck/seedkin/pull/157)). 2.7.4 is the same package, so these are the changes since 2.7.2.
 
 ### Changed
 
