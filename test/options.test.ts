@@ -10,7 +10,7 @@ const STYLES = { beastie, botling, noggin, snoot, sprite } as const;
 
 describe('shared option checks', () => {
   for (const [name, style] of Object.entries(STYLES)) {
-    const draw = style[name as keyof typeof style] as (seed: string, opts: object) => string;
+    const draw = (style as Record<string, unknown>)[name] as (seed: string, opts: object) => string;
     const last = style.PALETTES.length - 1;
     it(`${name} keeps its error messages`, () => {
       expect(() => draw('x', { shape: 'hexagon' })).toThrow(new RangeError(`${name}: unknown shape "hexagon"`));
