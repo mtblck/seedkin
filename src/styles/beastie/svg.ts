@@ -1,8 +1,7 @@
-import { type CommonOptions, checkPalette, settle } from '../../core/options.js';
+import { type CommonOptions, checkIndex, checkPalette, checkShape, settle, toDataUri } from '../../core/options.js';
 import { avatarSvg } from '../../core/render/animated.js';
 import { drawGrid, drawSmallGrid } from './grid/index.js';
 import { PALETTES } from './palettes.js';
-import { SHAPES } from './parts.js';
 import { traits } from './traits.js';
 import type { BeastieOptions, BeastieTraits, Palette } from './types.js';
 
@@ -16,15 +15,9 @@ import type { BeastieOptions, BeastieTraits, Palette } from './types.js';
  */
 export function resolveTraits(seed: string, opts: BeastieOptions = {}): BeastieTraits {
   const t = traits(seed);
-  if (opts.shape !== undefined) {
-    if (!SHAPES.includes(opts.shape)) throw new RangeError(`beastie: unknown shape "${String(opts.shape)}"`);
-    t.shape = opts.shape;
-  }
+  if (opts.shape !== undefined) t.shape = checkShape('beastie', opts.shape);
   if (opts.palette !== undefined && typeof opts.palette !== 'object') {
-    if (!Number.isInteger(opts.palette) || opts.palette < 0 || opts.palette >= PALETTES.length) {
-      throw new RangeError(`beastie: palette must be an integer from 0 to ${PALETTES.length - 1}, or a palette object`);
-    }
-    t.palette = opts.palette;
+    t.palette = checkIndex('beastie', 'palette', opts.palette, PALETTES.length, ', or a palette object');
   }
   return t;
 }
@@ -60,5 +53,5 @@ export function beastie(seed: string, opts: BeastieOptions = {}): string {
  * @returns A `data:image/svg+xml` URI
  */
 export function beastieDataUri(seed: string, opts: BeastieOptions = {}): string {
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(beastie(seed, opts))}`;
+  return toDataUri(beastie(seed, opts));
 }

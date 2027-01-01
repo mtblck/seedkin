@@ -1,3 +1,4 @@
+import { toDataUri } from '../../../core/options.js';
 /**
  * seedkin/noggin/portrait: the Noggins as 64x64 game-style portraits, the
  * same Noggin a seed draws as an avatar, drawn fuller in a seeded scene.
@@ -114,7 +115,7 @@ export function portrait(seed: string, opts: NogginPortraitOptions = {}): string
  * @returns A `data:image/svg+xml` URI
  */
 export function portraitDataUri(seed: string, opts: NogginPortraitOptions = {}): string {
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(portrait(seed, opts))}`;
+  return toDataUri(portrait(seed, opts));
 }
 
 /**

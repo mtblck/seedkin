@@ -20,4 +20,5 @@ export const MOUTHS: readonly Mouth[] = Object.freeze(['smile', 'tongue', 'open'
 /** Cell shapes a seed picks from; squares come up twice as often. */
 export const SHAPE_ODDS: readonly Shape[] = Object.freeze(['square', 'circle', 'square', 'diamond']);
 /** Every cell shape a caller can ask for. */
-export const SHAPES: readonly Shape[] = Object.freeze(['square', 'circle', 'triangle', 'diamond']);
+/** The cell shapes, shared by every style (src/core/options.ts). */
+export { SHAPES } from '../../core/options.js';

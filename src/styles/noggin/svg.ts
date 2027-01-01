@@ -1,18 +1,12 @@
-import { type CommonOptions, checkPalette, settle } from '../../core/options.js';
+import { type CommonOptions, checkIndex, checkPalette, checkShape, settle, toDataUri } from '../../core/options.js';
 import { avatarSvg } from '../../core/render/animated.js';
 import { drawGrid, drawSmallGrid } from './grid/index.js';
 import { PALETTES, paletteFor, SKIN_TONES } from './palettes.js';
-import { SHAPES } from './parts.js';
 import { hairFor, outfitFor, traits } from './traits.js';
 import type { NogginOptions, NogginTraits, Palette } from './types.js';
 
-/** Checks an index option, so a bad value fails loudly instead of drawing nothing. */
-function index(name: string, value: unknown, length: number, extra = ''): number {
-  if (!Number.isInteger(value) || (value as number) < 0 || (value as number) >= length) {
-    throw new RangeError(`noggin: ${name} must be an integer from 0 to ${length - 1}${extra}`);
-  }
-  return value as number;
-}
+const index = (name: string, value: unknown, length: number, extra = ''): number =>
+  checkIndex('noggin', name, value, length, extra);
 
 /**
  * Applies the `shape`, `skin` and numeric `palette` options to a seed's
@@ -26,10 +20,7 @@ function index(name: string, value: unknown, length: number, extra = ''): number
  */
 export function resolveTraits(seed: string, opts: NogginOptions = {}): NogginTraits {
   const t = traits(seed);
-  if (opts.shape !== undefined) {
-    if (!SHAPES.includes(opts.shape)) throw new RangeError(`noggin: unknown shape "${String(opts.shape)}"`);
-    t.shape = opts.shape;
-  }
+  if (opts.shape !== undefined) t.shape = checkShape('noggin', opts.shape);
   if (opts.skin !== undefined) {
     t.skin = index('skin', opts.skin, SKIN_TONES.length);
     t.hairColour = hairFor(t.skin, t.hairColour);
@@ -86,5 +77,5 @@ export function noggin(seed: string, opts: NogginOptions = {}): string {
  * @returns A `data:image/svg+xml` URI
  */
 export function nogginDataUri(seed: string, opts: NogginOptions = {}): string {
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(noggin(seed, opts))}`;
+  return toDataUri(noggin(seed, opts));
 }

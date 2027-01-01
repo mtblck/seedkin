@@ -1,3 +1,4 @@
+import { toDataUri } from '../../../core/options.js';
 /**
  * seedkin/sprite/portrait: the Sprites as 64x64 game-style portraits, the
  * same Sprite a seed draws as an avatar, drawn fuller in a seeded scene.
@@ -137,7 +138,7 @@ export function portrait(seed: string, opts: SpritePortraitOptions = {}): string
  * @returns A `data:image/svg+xml` URI
  */
 export function portraitDataUri(seed: string, opts: SpritePortraitOptions = {}): string {
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(portrait(seed, opts))}`;
+  return toDataUri(portrait(seed, opts));
 }
 
 /**

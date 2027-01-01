@@ -1,3 +1,4 @@
+import { toDataUri } from '../../../core/options.js';
 /**
  * seedkin/snoot/portrait: the Snoots as 64x64 game-style portraits, the
  * same Snoot a seed draws as an avatar, drawn fuller in a seeded scene.
@@ -143,7 +144,7 @@ export function portrait(seed: string, opts: PortraitOptions = {}): string {
  * @returns A `data:image/svg+xml` URI
  */
 export function portraitDataUri(seed: string, opts: PortraitOptions = {}): string {
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(portrait(seed, opts))}`;
+  return toDataUri(portrait(seed, opts));
 }
 
 /**

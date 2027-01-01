@@ -1,8 +1,7 @@
-import { type CommonOptions, checkPalette, settle } from '../../core/options.js';
+import { type CommonOptions, checkIndex, checkPalette, checkShape, settle, toDataUri } from '../../core/options.js';
 import { avatarSvg } from '../../core/render/animated.js';
 import { drawGrid, drawSmallGrid } from './grid/index.js';
 import { PALETTES } from './palettes.js';
-import { SHAPES } from './parts.js';
 import { traits } from './traits.js';
 import { type Palette, Role, type SnootOptions, type SnootTraits } from './types.js';
 
@@ -16,15 +15,9 @@ import { type Palette, Role, type SnootOptions, type SnootTraits } from './types
  */
 export function resolveTraits(seed: string, opts: SnootOptions = {}): SnootTraits {
   const t = traits(seed);
-  if (opts.shape !== undefined) {
-    if (!SHAPES.includes(opts.shape)) throw new RangeError(`snoot: unknown shape "${String(opts.shape)}"`);
-    t.shape = opts.shape;
-  }
+  if (opts.shape !== undefined) t.shape = checkShape('snoot', opts.shape);
   if (opts.palette !== undefined && typeof opts.palette !== 'object') {
-    if (!Number.isInteger(opts.palette) || opts.palette < 0 || opts.palette >= PALETTES.length) {
-      throw new RangeError(`snoot: palette must be an integer from 0 to ${PALETTES.length - 1}, or a palette object`);
-    }
-    t.palette = opts.palette;
+    t.palette = checkIndex('snoot', 'palette', opts.palette, PALETTES.length, ', or a palette object');
   }
   return t;
 }
@@ -63,5 +56,5 @@ export function snoot(seed: string, opts: SnootOptions = {}): string {
  * @returns A `data:image/svg+xml` URI
  */
 export function snootDataUri(seed: string, opts: SnootOptions = {}): string {
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(snoot(seed, opts))}`;
+  return toDataUri(snoot(seed, opts));
 }
