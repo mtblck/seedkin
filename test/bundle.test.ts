@@ -9,12 +9,13 @@ const root = path.resolve('test/fixtures/bundle');
 const tag = (src: string) => `<script type="module" src="${src}"></script>`;
 const pageA = `<head>${tag('/a.js')}</head>`;
 const pageB = `<head>${tag('/b.js')}</head>`;
+const pageW = `<ul data-worker="/worker.js"></ul>${tag('/b.js')}`;
 let out: string;
 let rewrite: (html: string) => string;
 
 beforeAll(async () => {
   out = fs.mkdtempSync(path.join(os.tmpdir(), 'seedkin-bundle-'));
-  rewrite = await bundleSite({ root, out, pages: [pageA, pageB] });
+  rewrite = await bundleSite({ root, out, pages: [pageA, pageB, pageW] });
 });
 afterAll(() => fs.rmSync(out, { recursive: true, force: true }));
 
@@ -44,6 +45,20 @@ describe('bundleSite', () => {
   it('preloads a chunk once when two scripts on a page share it', () => {
     const urls = loads(rewrite(pageA + pageB));
     expect(new Set(urls).size).toBe(urls.length);
+  });
+
+  it('bundles a data-worker script and points the attribute at it, without preloading its chunks', () => {
+    const html = rewrite(pageW);
+    const src = html.match(/data-worker="([^"]+)"/)?.[1] ?? '';
+    expect(src).toMatch(/^\/assets\/worker-[A-Z0-9]+\.js$/);
+    expect(code([src, ...loads(html).filter((u) => u.includes('chunk-'))])).toContain('a worker');
+    expect(loads(html).filter((u) => u !== src)).toEqual(loads(rewrite(pageB)));
+  });
+
+  it('refuses a worker it did not bundle, or one written another way', () => {
+    expect(() => rewrite('<ul data-worker="/other.js">')).toThrow('no bundle for /other.js');
+    expect(() => rewrite("<ul data-worker='/worker.js'>")).toThrow('write workers as');
+    expect(() => rewrite('<ul data-worker="/x/worker.js">')).toThrow('write workers as');
   });
 
   it('refuses a module script it did not bundle, or one written another way', () => {

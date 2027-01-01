@@ -10,6 +10,7 @@ any change to the avatar a seed draws is a major version.
 ### Changed
 
 - The npm description now matches the README's tagline: "Seeded pixel avatars, drawn as SVG: robots, animals, people, monsters and elemental spirits." It still said "robots first".
+- Sprite portraits draw about three times faster (an animated one in about 18ms instead of 60ms on a laptop). They look exactly the same.
 
 ### Site
 
@@ -23,6 +24,7 @@ any change to the avatar a seed draws is a major version.
 - No page scrolls sideways on a phone any more. Long code and image URLs wrap, the About comparison is one card per feature, and the docs tables stack into one block per row with each value named. The header also fits between 640 and 700px wide.
 - Pages load less JavaScript: each page's scripts are bundled and minified, so the home page fetches about 41 KB (gzipped) in 22 files instead of 90 KB in 96, and a style's playground loads only that style (24 to 27 KB, was about 100 KB). The bundles have hashed names and are cached for a year.
 - A playground or home page link with a seed longer than 200 characters now opens with the seed cut to 200, as the seed box and the image URLs already limit it, instead of loading it whole.
+- Typing a seed on the home page no longer freezes the page while the portraits redraw. They're drawn off the main thread, one at a time, on-screen ones first, and a newer seed replaces an older one that hasn't finished. (A browser that can't start the worker draws them on the page, one per task, and only those on screen.) On a slow phone the longest pause while typing was about 700ms and is now about 110ms.
 
 ## [2.7.2] - 2026-11-28
 

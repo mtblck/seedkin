@@ -31,7 +31,8 @@ session. There is no Claude review in GitHub Actions: the local Proofmark review
 - **Zero runtime dependencies**, no requests, no globals: the output is a string.
 - **Site (seedkin.dev):** plain HTML/CSS/JS in `site/`, built by `scripts/site.mjs` into
   `dist-site/`. Each page's module scripts are bundled with the package's own `dist/` (imported as
-  `/lib/...`) by `scripts/bundle.mjs` into hashed, immutable `/assets/`. Every `index.html` under `site/` is
+  `/lib/...`) by `scripts/bundle.mjs` into hashed, immutable `/assets/`. A module worker is named on an element as `data-worker="/x.js"`,
+  which `bundle.mjs` bundles and rewrites (the home page's portraits draw in one, `site/portrait-worker.js`). Every `index.html` under `site/` is
   a page with `{{head}}`, `{{header}}` and `{{footer}}` from `site/partials/`; the Botling
   playground is `site/styles/botling/`, and lab styles shown as previews come from
   `lab/preview.ts` (imported as `/preview.js`). CSP is `script-src 'self'` and

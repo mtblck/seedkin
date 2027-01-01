@@ -8,7 +8,7 @@ import { botling, botlingDataUri, randomSeed } from '/lib/styles/botling/index.j
 import { noggin, nogginDataUri } from '/lib/styles/noggin/index.js';
 import { snoot, snootDataUri } from '/lib/styles/snoot/index.js';
 import { sprite, spriteDataUri } from '/lib/styles/sprite/index.js';
-import { portraitLib } from '/portrait-lib.js';
+import { portraitRow } from '/portrait-row.js';
 import { PREVIEWS } from '/preview.js';
 
 // The landing page's Animate button, on by default (its aria-pressed in the HTML) unless the
@@ -58,32 +58,21 @@ function grow(seed, selector = '[data-avatar]:not([data-seed])') {
   }
 }
 
-// The landing page's portraits of the seed. Each style's portrait code loads on first use, and
-// a portrait takes 5 to 100ms to draw, so typing redraws them in a debounce, not every key.
+// The landing page's portraits of the seed, redrawn in a debounce while typing.
 const portraits = [...document.querySelectorAll('img[data-portrait]')];
-const PORTRAIT = {};
+const row = portraits.length
+  ? portraitRow(portraits, document.querySelector('[data-worker]')?.dataset.worker)
+  : undefined;
 let portraitTimer;
 function paint(seed) {
   clearTimeout(portraitTimer);
-  portraitTimer = setTimeout(() => {
-    for (const img of portraits) {
-      const name = img.dataset.portrait;
-      PORTRAIT[name] ??= portraitLib(name);
-      PORTRAIT[name]
-        .then(({ portraitDataUri }) => {
-          img.src = portraitDataUri(seed, { size: 192, animate, title: null });
-          img.alt = `The ${name[0].toUpperCase()}${name.slice(1)} for this seed as a portrait`;
-        })
-        // A module that fails to load leaves no broken image behind.
-        .catch(() => img.closest('li')?.remove());
-    }
-  }, 250);
+  portraitTimer = setTimeout(() => row?.paint(seed, animate), 250);
 }
 
 /** Grows the seed box's row, and its portraits. */
 function update(seed) {
   grow(seed);
-  if (portraits.length) paint(seed);
+  if (row) paint(seed);
 }
 
 // Safari throttles history calls, so typing updates the hash in a debounce.

@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { describe, expect, it, vi } from 'vitest';
 import { pickAcross } from '../site/pick.js';
+import { portraitQueue } from '../site/portrait-queue.js';
 import { options, type PlaygroundState, portraitOptions, portraitSnippet, snippet } from '../site/snippet.js';
 import { track } from '../site/track.js';
 import { botling, HOLIDAY_PALETTES } from '../src/styles/botling/index.js';
@@ -160,5 +161,148 @@ describe('pickAcross', () => {
 
   it('returns undefined with nothing to pick', () => {
     expect(pickAcross([])).toBeUndefined();
+  });
+});
+
+describe('home page portrait queue', () => {
+  /** A fake <img data-portrait> in its <li>. */
+  const img = (portrait: string) => {
+    const li = {
+      removed: false,
+      remove: () => {
+        li.removed = true;
+      },
+    };
+    return { dataset: { portrait }, src: '', alt: '', li, closest: () => li };
+  };
+  /** A draw that answers when told to, so a test can type over it. */
+  const held = () => {
+    const calls: { name: string; seed: string; animate: boolean; answer: (uri?: string) => void }[] = [];
+    const draw = (name: string, seed: string, animate: boolean) =>
+      new Promise<string>((resolve, reject) => {
+        calls.push({ name, seed, animate, answer: (uri) => (uri ? resolve(uri) : reject(new Error('no'))) });
+      });
+    return { calls, draw };
+  };
+  const tick = () => new Promise<void>((go) => setTimeout(go, 0));
+  const queue = (
+    imgs: ReturnType<typeof img>[],
+    draw: (n: string, s: string, a: boolean) => Promise<string>,
+    everywhere = false,
+  ) => portraitQueue({ imgs, draw, nextTask: tick, everywhere: () => everywhere });
+
+  it('draws only the portraits on screen, unless told to draw everywhere', async () => {
+    const bot = img('botling');
+    const sno = img('snoot');
+    const imgs = [bot, sno];
+    const q = queue(imgs, async (name, seed) => `${name}:${seed}`);
+    await q.see(sno, true);
+    await q.paint('abc', false);
+    expect(imgs.map((i) => i.src)).toEqual(['', 'snoot:abc']);
+    expect(sno?.alt).toBe('The Snoot for this seed as a portrait');
+    await q.see(bot, true);
+    expect(bot?.src).toBe('botling:abc');
+
+    const all = [img('botling'), img('snoot')];
+    await queue(all, async (name, seed) => `${name}:${seed}`, true).paint('abc', true);
+    expect(all.map((i) => i.src)).toEqual(['botling:abc', 'snoot:abc']);
+  });
+
+  it('throws away a drawing of an older seed and draws the newest', async () => {
+    const bot = img('botling');
+    const imgs = [bot];
+    const { calls, draw } = held();
+    const q = queue(imgs, draw, true);
+    const done = q.paint('old', true);
+    q.paint('new', true);
+    calls[0]?.answer('botling:old');
+    await tick();
+    await tick();
+    expect(bot?.src).toBe('');
+    expect(calls[1]).toMatchObject({ seed: 'new', animate: true });
+    calls[1]?.answer('botling:new');
+    await done;
+    expect(bot?.src).toBe('botling:new');
+    expect(calls).toHaveLength(2);
+  });
+
+  it('asks for one portrait at a time, and again when Animate changes', async () => {
+    const bot = img('botling');
+    const sno = img('snoot');
+    const imgs = [bot, sno];
+    const { calls, draw } = held();
+    const q = queue(imgs, draw, true);
+    q.paint('abc', false);
+    await tick();
+    expect(calls).toHaveLength(1);
+    calls[0]?.answer('b');
+    await tick();
+    await tick();
+    expect(calls).toHaveLength(2);
+    calls[1]?.answer('s');
+    await tick();
+    q.paint('abc', true);
+    await tick();
+    expect(calls[2]).toMatchObject({ name: 'botling', animate: true });
+  });
+
+  it("doesn't let an old portrait claim to be the new seed's", async () => {
+    const bot = img('botling');
+    const imgs = [bot];
+    const q = queue(imgs, async (name, seed) => `${name}:${seed}`);
+    await q.see(bot, true);
+    await q.paint('abc', true);
+    await q.see(bot, false);
+    q.paint('def', true);
+    expect(bot).toMatchObject({ src: 'botling:abc', alt: 'The Botling portrait, being redrawn' });
+  });
+
+  it('labels a portrait current again when the seed goes back to it', async () => {
+    const bot = img('botling');
+    const { calls, draw } = held();
+    const q = queue([bot], draw, true);
+    q.paint('abc', true);
+    calls[0]?.answer('botling:abc');
+    await tick();
+    await tick();
+    q.paint('abcd', true);
+    expect(bot.alt).toBe('The Botling portrait, being redrawn');
+    await tick();
+    const done = q.paint('abc', true);
+    calls[1]?.answer('botling:abcd');
+    await done;
+    expect(bot).toMatchObject({ src: 'botling:abc', alt: 'The Botling for this seed as a portrait' });
+  });
+
+  it('yields after every drawing, kept or thrown away', async () => {
+    const bot = img('botling');
+    const { calls, draw } = held();
+    let yields = 0;
+    const nextTask = () => {
+      yields++;
+      return tick();
+    };
+    const q = portraitQueue({ imgs: [bot], draw, nextTask, everywhere: () => true });
+    const done = q.paint('old', true);
+    q.paint('new', true);
+    calls[0]?.answer('x');
+    await tick();
+    await tick();
+    calls[1]?.answer('y');
+    await done;
+    expect([calls.length, yields]).toEqual([2, 2]);
+  });
+
+  it('removes a portrait whose style fails to load, and carries on', async () => {
+    const bot = img('botling');
+    const sno = img('snoot');
+    const imgs = [bot, sno];
+    await queue(
+      imgs,
+      async (name, seed) => (name === 'botling' ? Promise.reject(new Error('no')) : `${name}:${seed}`),
+      true,
+    ).paint('abc', true);
+    expect(bot.li.removed).toBe(true);
+    expect(imgs.map((i) => i.src)).toEqual(['snoot:abc']);
   });
 });
