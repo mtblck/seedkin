@@ -1,5 +1,5 @@
 // Gives each table cell the name of its column, so a table can stack into one block per row
-// on a phone and still say what each value is (pages.css shows it with attr(data-label)).
+// on a phone and still say what each value is (site/css/use.css shows it with attr(data-label)).
 
 /**
  * Adds `data-label="<column heading>"` to every `<td>` after a row's first cell, in tables

@@ -1,0 +1,41 @@
+/* ---- shared page pieces ---- */
+.kicker {
+  margin: 0 0 8px;
+  font: 700 0.8rem / 1.2 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--glow);
+}
+/* A breadcrumb in the kicker: its link keeps the kicker's colour, and a badge in it doesn't
+   make the line any taller than a plain kicker. */
+.kicker a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.kicker .badge {
+  margin: -4px 0 -4px 4px;
+}
+.sub {
+  font-size: 1.05rem;
+  color: var(--ink-2);
+  max-width: 40em;
+  margin: 0 0 28px;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 28px;
+}
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.btn.primary:hover {
+  filter: brightness(1.1);
+}
+a.btn {
+  text-decoration: none;
+}

@@ -162,9 +162,32 @@ const sections = [
 fs.writeFileSync(path.join(out, 'llms.txt'), llms({ version, sections }));
 fs.writeFileSync(path.join(out, 'icon.svg'), icon);
 fs.writeFileSync(path.join(out, 'og.png'), ogImage(lib));
-for (const f of fs.readdirSync(site).filter((f) => f.endsWith('.css'))) {
-  fs.copyFileSync(path.join(site, f), path.join(out, f));
-}
+// One stylesheet for every page, joined from site/css/ in this order: later files build on and
+// override earlier ones, so the order is the cascade. Every file there must be listed.
+const CSS = [
+  'base',
+  'header',
+  'hero',
+  'controls',
+  'footer',
+  'code',
+  'search',
+  'landing-kin',
+  'docs',
+  'shared',
+  'landing',
+  'about',
+  'playground',
+  'use',
+  'prose',
+];
+const cssDir = path.join(site, 'css');
+const unlisted = fs.readdirSync(cssDir).filter((f) => f.endsWith('.css') && !CSS.includes(f.slice(0, -4)));
+if (unlisted.length) throw new Error(`site/css/ files missing from CSS in scripts/site.mjs: ${unlisted.join(', ')}`);
+fs.writeFileSync(
+  path.join(out, 'site.css'),
+  CSS.map((name) => fs.readFileSync(path.join(cssDir, `${name}.css`), 'utf8')).join('\n'),
+);
 // The classic (non-module) scripts run as they are: theme.js must run before first paint.
 for (const f of ['theme.js', 'analytics.js']) fs.copyFileSync(path.join(site, f), path.join(out, f));
 fs.copyFileSync(createRequire(import.meta.url).resolve('tipjar/style.css'), path.join(out, 'tipjar.css'));

@@ -1,0 +1,106 @@
+/* ---- hero ---- */
+/* The words, the links and the seed box stack on the left, with the kin centred beside them
+   (the last row soaks up any extra height, so the left column stays packed at the top). On a
+   phone it's one column in the source order: words, kin, seed box, links. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto 1fr;
+  grid-template-areas:
+    "intro kin"
+    "ctas kin"
+    "seed kin"
+    ". kin";
+  column-gap: 48px;
+  align-items: start;
+  padding: var(--head-top) 0 32px;
+}
+.hero .intro {
+  grid-area: intro;
+}
+.hero .kin {
+  grid-area: kin;
+  align-self: center;
+}
+.hero .ctas {
+  grid-area: ctas;
+}
+.hero .seed {
+  grid-area: seed;
+}
+.hero h1 {
+  font-size: var(--head-h1);
+  margin: 0 0 16px;
+}
+.lede {
+  font-size: 1.15rem;
+  color: var(--ink-2);
+  max-width: 34em;
+  margin: 0 0 28px;
+}
+.seed label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+/* The seed takes the box's whole first line; Random, Sticker and Animate sit on the next. */
+.seed-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 460px;
+}
+.seed-row input {
+  flex: 1 1 100%;
+}
+/* On a phone the three buttons share their line evenly (down to about 340px wide). */
+@media (max-width: 480px) {
+  .seed-row {
+    gap: 8px;
+  }
+  .seed-row .btn {
+    flex: 1 1 0;
+    justify-content: center;
+    padding-inline: 8px;
+  }
+}
+.stage {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+.big svg,
+.big img {
+  display: block;
+  width: min(240px, 60vw);
+  height: auto;
+  /* A drop shadow follows the frame, where a box shadow would stay square. */
+  filter: drop-shadow(0 10px 15px rgb(23 21 31 / 0.18));
+}
+.sizes {
+  list-style: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+}
+.sizes li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font: 0.75rem / 1 var(--mono);
+  color: var(--ink-2);
+}
+.sizes svg,
+.sizes img {
+  display: block;
+}
+.note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+  max-width: 22em;
+  text-align: center;
+}

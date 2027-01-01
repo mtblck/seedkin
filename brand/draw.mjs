@@ -19,7 +19,7 @@ const KIT = process.env.BRAND_KIT ?? join(homedir(), '.claude/plugins/cache/mtbl
 const { loadFont, lockup, svg, write } = await import(pathToFileURL(join(KIT, 'scripts/brand.mjs')).href);
 const { botling, PALETTES } = await import(pathToFileURL(join(here, '../dist/styles/botling/index.js')).href);
 
-// The site's colours (site/site.css): paper and ink, indigo for actions, seafoam for glow.
+// The site's colours (site/css/base.css): paper and ink, indigo for actions, seafoam for glow.
 const C = {
   indigo: '#3a26c9',
   seafoam: '#7ee8d0',

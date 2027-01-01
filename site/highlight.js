@@ -1,7 +1,7 @@
 // Syntax highlighting for the site's code samples: ts, tsx, js, html, vue, svelte and sh. The
 // build runs it over every <code class="language-…"> (scripts/site.mjs) so pages ship coloured
 // spans and no highlighter; the playground runs it on the code it writes. Classes are styled in
-// site.css, in both themes. Pure functions, tested in test/highlight.test.ts.
+// site/css/code.css, in both themes. Pure functions, tested in test/highlight.test.ts.
 
 const KEYWORDS = new Set(
   'as async await break case catch class const default else export extends false for from function if import in interface let new null of return switch this throw true try type typeof undefined var while string number boolean'.split(
