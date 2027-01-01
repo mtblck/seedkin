@@ -76,6 +76,13 @@ jobs:
               echo "::notice::package.json changed but its version is still $version; nothing to release."
               exit 0
             fi
+          else
+            # By hand, main must still be the release: with [Unreleased] entries it has
+            # merged more since, which would ship under this version. Those need a release PR.
+            if awk '/^## \[Unreleased\]/ { on = 1; next } /^## \[/ { on = 0 } on && NF { found = 1 } END { exit !found }' CHANGELOG.md; then
+              echo "::error::CHANGELOG.md has [Unreleased] entries, so main has changes since $version. Release them with a new release PR."
+              exit 1
+            fi
           fi
           # Already tagged: a re-run finishing this release (the later steps skip
           # what's done) if the tag is on this commit, otherwise nothing to do.

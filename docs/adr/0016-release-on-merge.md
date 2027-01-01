@@ -45,6 +45,7 @@ code run by the checks (the repo's or a dependency's) never runs beside the publ
 
 Also since 2027-01-01, pushing a tag no longer releases, so that every release comes from
 `main`. The by-hand route, and the recovery route for a failed run, is running the workflow on
-`main` from the Actions tab, which releases `main`'s version if it isn't tagged elsewhere.
+`main` from the Actions tab, which releases `main`'s version and tags `main`'s head if that
+version isn't tagged elsewhere and `[Unreleased]` is empty.
 `publish` runs in a `release` environment that allows only `main`, and npm's trusted publisher
 names it, so only `main` can publish.

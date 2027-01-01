@@ -85,7 +85,8 @@ Pushing a tag releases nothing. To release by hand, for example to finish a
 release whose run failed (after fixing the workflow on `main`; a re-run uses
 the old commit's workflow), use Actions -> Release -> Run workflow on `main`: it
 releases `main`'s `package.json` version if that version isn't tagged on another
-commit, and tags `main`. Releases run only on `main`: the `publish` job is in
+commit and the CHANGELOG's `[Unreleased]` section is empty (nothing else merged
+since), and tags `main`'s head. Releases run only on `main`: the `publish` job is in
 the `release` environment, which allows only `main`, and npm's trusted
 publisher names that environment.
 
