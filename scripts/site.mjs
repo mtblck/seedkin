@@ -51,14 +51,17 @@ const styleLibs = Object.fromEntries(
 
 // The floating Support button (the tipjar package), bottom right on every page. It opens tipjar's
 // own popover menu of ways to support, so it needs no script. The footer keeps its own Support
-// link; site/chrome.js tucks the button away while the footer shows.
-const tip = tipjar({
+// link; site/chrome.js tucks the button away while the footer shows. Docs pages get the icon-only
+// button at every width, so it covers less of the code blocks' Copy buttons.
+const tipOptions = {
   iconStyle: 'pixel',
   links: [
     { href: 'https://ko-fi.com/mtblck', label: 'Buy me a coffee', icon: 'coffee', description: 'on Ko-fi' },
     { href: 'https://github.com/mtblck/seedkin', label: 'Star on GitHub', icon: 'star' },
   ],
-});
+};
+const tip = tipjar(tipOptions);
+const docsTip = tipjar({ ...tipOptions, compact: 'always' });
 
 const partials = Object.fromEntries(
   ['head', 'header', 'footer', 'playground'].map((name) => [
@@ -80,7 +83,7 @@ for (const file of pages) {
   let page = fs
     .readFileSync(path.join(site, file), 'utf8')
     .replace(/{{(head|header|footer)}}/g, (_, name) => partials[name])
-    .replaceAll('{{tipjar}}', tip)
+    .replaceAll('{{tipjar}}', file.startsWith('docs') ? docsTip : tip)
     .replaceAll('{{logo}}', logo)
     .replace(/{{(version|botling-kb)}}/g, (_, name) => figures[name]);
   if (file.split(path.sep).join('/') === 'changelog/index.html') {

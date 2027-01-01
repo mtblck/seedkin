@@ -32,6 +32,9 @@ any change to the avatar a seed draws is a major version.
 - The theme button is named for what it does ("Switch to light theme" in the dark theme), so screen readers hear which theme is on. A code block whose Copy fails says so to screen readers too.
 - The Botling docs list the parts lists (`HEADS`, `EYES` and the rest) that the other styles' pages point to.
 - The site's font package is 6.0 (the same Silkscreen letters, packed a little smaller).
+- The CDN samples import from jsDelivr's `seedkin@2/<style>/+esm`, the package's own entry point, instead of a file path inside the package, so they keep working if its files move.
+- On docs pages the floating Support button is icon-only at every width, so it covers less of the code blocks.
+- A browser that sends Global Privacy Control isn't counted, and the privacy page says so.
 - Typing a seed on the home page no longer freezes the page while the portraits redraw. They're drawn off the main thread, one at a time, on-screen ones first, and a newer seed replaces an older one that hasn't finished. (A browser that can't start the worker draws them on the page, one per task, and only those on screen.) On a slow phone the longest pause while typing was about 700ms and is now about 110ms.
 
 ## [2.7.2] - 2026-11-28

@@ -140,7 +140,7 @@ export function Avatar({ id, size = 40 }) {
       `&lt;img data-seed="ada" alt="" width="48" height="48" /&gt;
 
 &lt;script type="module"&gt;
-  import { ${uri} } from 'https://cdn.jsdelivr.net/npm/seedkin@2/dist/styles/${name}/index.js';
+  import { ${uri} } from 'https://cdn.jsdelivr.net/npm/seedkin@2/${name}/+esm';
 
   for (const img of document.querySelectorAll('img[data-seed]')) {
     img.src = ${uri}(img.dataset.seed, { size: img.width, title: null });

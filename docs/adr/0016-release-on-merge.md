@@ -37,3 +37,8 @@ belongs only in a release PR. The tag points at the merge commit and is made
 after the publish succeeds, so a failed check leaves no tag; a re-run of a
 half-finished release skips what is done and finishes it. If Matt wants a gate inside GitHub too, a `release` environment with
 him as required reviewer can be added to the job (and to the trusted publisher).
+
+Since 2027-01-01 the workflow has two jobs: `check` runs lint, typecheck, tests and the build
+and packs the tarball with read-only permissions, and `publish`, which alone holds the OIDC
+token and write access, publishes that tarball with `--ignore-scripts`, tags and releases. So
+code run by the checks (the repo's or a dependency's) never runs beside the publish token.

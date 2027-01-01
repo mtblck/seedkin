@@ -42,4 +42,9 @@ promise until Matt decides to announce it. Random seeds miss the cache, so a bot
 make the function run. The guard is a Vercel Firewall rule (set in the dashboard, not in this
 repo): requests to paths starting `/api/2.x/` are rate limited to 600 a minute per IP, a fixed
 window, answered with a 429.
+The year-long immutable cache has a cost, accepted on 2027-01-01 after the first audit: a fix
+to a picture released in a patch (ADR 0012) reaches new image URLs at once, but a browser or
+CDN that already holds one keeps the old picture for up to a year. Kept because such fixes are
+rare and small, and a shorter cache would send every avatar to the function again; a change
+anyone needs to see at once is a new URL (a changed option, or the next major's path).
 Revisit if requests cost real money, or if people ask for PNG.
