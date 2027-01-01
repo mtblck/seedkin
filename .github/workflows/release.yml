@@ -146,8 +146,9 @@ jobs:
           name: package
           path: package
       # --ignore-scripts: prepublishOnly's checks ran in the check job, on this tarball's build.
+      # The ./ matters: npm reads a bare package/x.tgz as the GitHub repo package/x.tgz.
       - if: needs.check.outputs.published != 'true'
-        run: npm publish package/*.tgz --access public --ignore-scripts
+        run: npm publish ./package/*.tgz --access public --ignore-scripts
       - name: Tag the release commit
         if: github.ref_type != 'tag' && needs.check.outputs.tagged != 'true'
         env:
