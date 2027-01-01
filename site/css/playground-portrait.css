@@ -1,0 +1,52 @@
+/* ---- the playground's portrait card (playground.js) ---- */
+/* The playground's portrait card: the portrait, then its code and downloads beside it. */
+.portrait-play {
+  padding: 56px 0 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.portrait-play[hidden] {
+  display: none;
+}
+.portrait-art {
+  padding: 16px;
+}
+.portrait-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  image-rendering: pixelated;
+}
+.portrait-play .portrait-side h2 {
+  font-size: 2rem;
+  margin: 0 0 12px;
+}
+.portrait-side .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.portrait-side .downloads {
+  display: flex;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.portrait-side .status:empty {
+  display: none;
+}
+@media (max-width: 720px) {
+  .portrait-play {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery img {
+    transition: none;
+  }
+}

@@ -164,6 +164,8 @@ fs.writeFileSync(path.join(out, 'icon.svg'), icon);
 fs.writeFileSync(path.join(out, 'og.png'), ogImage(lib));
 // One stylesheet for every page, joined from site/css/ in this order: later files build on and
 // override earlier ones, so the order is the cascade. Every file there must be listed.
+// Biome's rule-order lint sees one file at a time, so a rule moved between files needs checking
+// in the browser: compare every element's computed style before and after.
 const CSS = [
   'base',
   'header',
@@ -172,11 +174,13 @@ const CSS = [
   'code',
   'search',
   'shared',
+  'families',
   'landing',
   'docs',
   'about',
   'playground-controls',
   'playground',
+  'playground-portrait',
   'use',
   'prose',
 ];
