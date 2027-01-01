@@ -1,0 +1,272 @@
+/* ---- the playground on every style page: its layout, cards and portrait (playground.js) ---- */
+.play-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding: var(--head-top) 0 24px;
+}
+.play-head > div {
+  flex: 1 1 32rem;
+}
+.play-head h1 {
+  font-size: var(--head-h1);
+  margin: 0 0 16px;
+}
+.play-head .lede {
+  margin: 0;
+}
+.style-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--rule);
+}
+.style-tabs a {
+  padding: 10px 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.style-tabs a:hover {
+  color: var(--ink);
+}
+.style-tabs a[aria-current="page"] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+/* Five tabs don't fit a phone at full padding: tighten them, and wrap rather than push the page wide. */
+@media (max-width: 480px) {
+  .style-tabs {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .style-tabs a {
+    padding: 10px 8px;
+  }
+}
+.play {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 24px;
+  align-items: start;
+}
+.preview {
+  display: grid;
+  gap: 16px;
+}
+.side {
+  display: grid;
+  gap: 16px;
+}
+/* On a wide screen the avatar card sticks a little below the header as the page scrolls,
+   while the options, colours and download cards scroll by beside it, until the last of them
+   is in view. */
+@media (min-width: 901px) {
+  .preview {
+    position: sticky;
+    top: 88px;
+  }
+}
+/* The titles of the playground's cards (Seed, Download) match the Options heading. */
+.play .panel-title {
+  display: block;
+  font: 600 1.5rem / 1.1 var(--display);
+  letter-spacing: 0.01em;
+  margin: 0 0 12px;
+}
+/* Seed's title row holds Random and Animate, as Options' holds Reset; the box is full width. */
+.seed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  container-type: inline-size;
+}
+.play .seed-head .panel-title {
+  margin: 0;
+}
+.seed-actions {
+  display: flex;
+  gap: 8px;
+}
+.stage .seed input {
+  width: 100%;
+}
+/* Random and Animate drop their words for icons when the row is too narrow for both. */
+@container (max-width: 229px) {
+  .seed-actions .btn-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+.stage {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+.stage .seed {
+  justify-self: stretch;
+}
+.output .code {
+  margin-bottom: 14px;
+}
+.output .status {
+  margin-top: 10px;
+}
+.output .status:empty {
+  display: none;
+}
+.options-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+}
+.options-head h2 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+.options .group {
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+}
+.options .group:last-child {
+  padding-bottom: 4px;
+}
+.options legend {
+  font: 700 0.8rem / 1.2 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-bottom: 10px;
+}
+/* On a narrow screen: a compact avatar pinned under the header, the options, then the code. */
+@media (max-width: 900px) {
+  .play {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .preview,
+  .side {
+    display: contents;
+  }
+  /* A strip of dotted paper under the header fills the gap above the pinned avatar card, so
+     the options scrolling up behind the card vanish at its top edge instead of showing in the
+     gap. The strip never moves, so its dots line up with the fixed grid behind the page. */
+  .top:has(~ main .play)::after {
+    content: "";
+    position: absolute;
+    /* Below the header's 1px border, which top: 100% alone would cover. */
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    height: 11px;
+    pointer-events: none;
+    background-color: var(--paper);
+    background-image: radial-gradient(circle, var(--dot) 1.2px, transparent 1.6px);
+    background-size: var(--cell) var(--cell);
+    background-position: 0 calc(var(--top-h) * -1);
+  }
+  /* Paper in the two wedges outside the pinned card's rounded top corners, so the edges of
+     the options scrolling up behind it don't show there. Drawn behind the card's own
+     background, outside its border edge (hence the -1px), so only the wedges show. */
+  .stage::before {
+    --r: 14px;
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    height: var(--r);
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 100% 100%, transparent var(--r), var(--paper) calc(var(--r) + 0.75px)),
+      radial-gradient(circle at 0 100%, transparent var(--r), var(--paper) calc(var(--r) + 0.75px));
+    background-position:
+      left top,
+      right top;
+    background-size: var(--r) var(--r);
+    background-repeat: no-repeat;
+  }
+  /* Focused options scroll clear of the pinned avatar card, not under it. */
+  html:has(.play) {
+    scroll-padding-top: 230px;
+  }
+  /* Pinned a little below the header, not against it. */
+  .stage {
+    position: sticky;
+    top: calc(var(--top-h) + 11px);
+    z-index: 5;
+    grid-template-columns: 88px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    box-shadow: 0 8px 16px -12px rgb(23 21 31 / 0.4);
+  }
+  .stage .big {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .stage .big svg,
+  .stage .big img {
+    width: 88px;
+  }
+  .stage .seed {
+    grid-column: 2;
+  }
+  .stage .seed label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .stage .sizes,
+  .stage .note {
+    display: none;
+  }
+  .options {
+    order: 1;
+  }
+  .seed-actions {
+    flex: 1;
+  }
+  .seed-actions .btn {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 10px;
+  }
+  .output {
+    order: 2;
+  }
+}
+
+/* Last, so a sample with a Copy button keeps room for it whatever page styles its <pre>. */
+.codebox > pre {
+  margin: 0;
+  padding-right: 84px;
+}
+.js .docs-nav-btn::after {
+  content: "";
+  float: right;
+  width: 7px;
+  height: 7px;
+  margin-top: 2px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.js .docs-nav-btn[aria-expanded="true"]::after {
+  margin-top: 6px;
+  transform: rotate(-135deg);
+}

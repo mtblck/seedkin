@@ -1,0 +1,78 @@
+/* ---- highlighted code: classes from site/highlight.js ---- */
+.tok-k {
+  color: var(--tok-keyword);
+}
+.tok-s {
+  color: var(--tok-string);
+}
+.tok-c {
+  color: var(--tok-comment);
+}
+.tok-n {
+  color: var(--tok-number);
+}
+.tok-f {
+  color: var(--tok-function);
+}
+.tok-t {
+  color: var(--tok-tag);
+}
+.tok-a {
+  color: var(--tok-attr);
+}
+.tok-c {
+  font-style: italic;
+}
+
+/* ---- code blocks: a Copy button, and tabs for flavours (code.js) ---- */
+.codebox {
+  position: relative;
+  margin: 0 0 16px;
+}
+.copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font: 600 0.8rem / 1 var(--sans);
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--control-edge);
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+.copy:hover {
+  border-color: var(--accent);
+}
+.tabs [role="tablist"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-bottom: 6px;
+}
+.tabs [role="tab"] {
+  font: 600 0.85rem / 1 var(--sans);
+  color: var(--ink-2);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.tabs [role="tab"][aria-selected="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+.tabs [role="tab"]:hover {
+  color: var(--ink);
+}
+.sr-only,
+.choices.tiles label span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,32 @@
+/* ---- single prose pages: changelog, privacy, licences, and the 404 ---- */
+.page {
+  padding: var(--head-top) 0 64px;
+}
+.page .prose h2 time {
+  margin-left: 10px;
+  font: 400 1rem / 1 var(--sans);
+  color: var(--ink-2);
+}
+.page .prose h2 a {
+  text-decoration: none;
+}
+
+.lost {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 72px 0 96px;
+}
+.lost svg {
+  display: block;
+  margin-bottom: 24px;
+  border-radius: 20px;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+.lost h1 {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  margin: 0 0 12px;
+}
+.lost .ctas {
+  justify-content: center;
+}
