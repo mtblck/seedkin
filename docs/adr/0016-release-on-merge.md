@@ -4,7 +4,7 @@ public: false
 
 # 0016: Merging a release PR tags and publishes it
 
-- **Status:** Accepted
+- **Status:** Accepted; amended 2027-01-01 ([#155](https://github.com/mtblck/seedkin/pull/155))
 - **Date:** 2026-10-31
 - **PR:** [#90](https://github.com/mtblck/seedkin/pull/90)
 
@@ -36,4 +36,9 @@ release run. Any merge that changes the version releases it, so a version bump
 belongs only in a release PR. The tag points at the merge commit and is made
 after the publish succeeds, so a failed check leaves no tag; a re-run of a
 half-finished release skips what is done and finishes it. If Matt wants a gate inside GitHub too, a `release` environment with
-him as required reviewer can be added to the job (and to the trusted publisher).
+him as required reviewer can be added to the `publish` job (and to the trusted publisher).
+
+Since 2027-01-01 the workflow has two jobs: `check` runs lint, typecheck, tests and the build
+and packs the tarball with read-only permissions, and `publish`, which alone holds the OIDC
+token and write access, publishes that tarball with `--ignore-scripts`, tags and releases. So
+code run by the checks (the repo's or a dependency's) never runs beside the publish token.

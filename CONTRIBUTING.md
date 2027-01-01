@@ -75,9 +75,10 @@ Matt approves releases; `.github/workflows/release.yml` publishes them (ADR 0016
    sets `version` in `package.json` and `package-lock.json`. Open that as the
    release PR.
 2. Merge it once Matt says go. On `main`, the workflow sees the version change,
-   runs lint, typecheck, tests and the build (`prepublishOnly`), publishes with
-   provenance through npm trusted publishing, tags the merge commit `vx.y.z`,
-   and makes the GitHub release from the CHANGELOG.
+   runs lint, typecheck, tests and the build (`prepublishOnly`) in a read-only
+   `check` job and packs the tarball. A separate `publish` job publishes that
+   tarball with `--ignore-scripts` and provenance through npm trusted publishing,
+   tags the merge commit `vx.y.z`, and makes the GitHub release from the CHANGELOG.
 
 Only a release PR should change `version`: any merge that does releases it.
 Pushing a tag by hand still works (`git tag vx.y.z && git push origin vx.y.z`,

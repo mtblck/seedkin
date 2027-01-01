@@ -28,15 +28,20 @@ permissions:
   contents: read
 
 jobs:
-  publish:
-    name: Check and publish
+  # Works out whether to release, runs the checks and packs the tarball, with no way to
+  # publish or write: lint, tests and the build run the repo's and its dependencies' code,
+  # so they stay away from the npm token.
+  check:
+    name: Check and pack
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      # To create the tag and the GitHub release.
-      contents: write
-      # The OIDC token npm trusted publishing exchanges for a one-time publish token.
-      id-token: write
+      contents: read
+    outputs:
+      release: ${{ steps.version.outputs.release }}
+      tag: ${{ steps.version.outputs.tag }}
+      tagged: ${{ steps.version.outputs.tagged }}
+      published: ${{ steps.npm.outputs.published }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -96,22 +101,63 @@ jobs:
             echo "::notice::$name@$version is already on npm; skipping the publish."
             echo "published=true" >> "$GITHUB_OUTPUT"
           fi
-      # prepublishOnly runs lint, typecheck, tests and the build first, so a red
-      # check stops the publish (and, from main, the tag); the build it makes is
-      # what ships.
+      # prepublishOnly's checks and build, so a red check stops the publish (and, from main,
+      # the tag). The tarball packed from this build is what ships.
+      - name: Check and pack
+        if: steps.version.outputs.release == 'true' && steps.npm.outputs.published != 'true'
+        run: |
+          npm run prepublishOnly
+          npm pack --ignore-scripts
       - if: steps.version.outputs.release == 'true' && steps.npm.outputs.published != 'true'
-        run: npm publish --access public
+        uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: '*.tgz'
+          if-no-files-found: error
+          retention-days: 7
+          # A re-run of all jobs packs and uploads again.
+          overwrite: true
+
+  # Publishes the checked tarball, tags the commit and makes the GitHub release. It runs
+  # none of the repo's scripts.
+  publish:
+    name: Publish
+    needs: check
+    if: needs.check.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      # To create the tag and the GitHub release.
+      contents: write
+      # The OIDC token npm trusted publishing exchanges for a one-time publish token.
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Node 24 ships npm 11, which trusted publishing needs (11.5.1 or newer).
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - if: needs.check.outputs.published != 'true'
+        uses: actions/download-artifact@v8
+        with:
+          name: package
+          path: package
+      # --ignore-scripts: prepublishOnly's checks ran in the check job, on this tarball's build.
+      - if: needs.check.outputs.published != 'true'
+        run: npm publish package/*.tgz --access public --ignore-scripts
       - name: Tag the release commit
-        if: steps.version.outputs.release == 'true' && github.ref_type != 'tag' && steps.version.outputs.tagged != 'true'
+        if: github.ref_type != 'tag' && needs.check.outputs.tagged != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.version.outputs.tag }}
+          TAG: ${{ needs.check.outputs.tag }}
         run: gh api "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$TAG" -f "sha=$GITHUB_SHA" --silent
       - name: GitHub release
-        if: steps.version.outputs.release == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.version.outputs.tag }}
+          TAG: ${{ needs.check.outputs.tag }}
         run: |
           # This version's CHANGELOG section: from its heading to the next one.
           awk -v v="${TAG#v}" '/^## \[/ { on = index($0, "## [" v "]") == 1; next } /^\[.*\]: / { exit } on' CHANGELOG.md > notes.md
